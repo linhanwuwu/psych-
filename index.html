@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>心镜 · 心理测试小站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#eaf4ff;
+  --bg-2:#d6e9ff;
+  --primary:#4f8cff;
+  --primary-2:#68d8ff;
+  --accent:#6b7cff;
+  --ink:#17324f;
+  --ink-soft:#5f7388;
+  --card:rgba(255,255,255,0.08);
+  --card-strong:rgba(255,255,255,0.12);
+  --line:rgba(255,255,255,0.30);
+  --glass-hi:rgba(255,255,255,0.42);
+  --glass-lo:rgba(255,255,255,0.05);
+  --radius:22px;
+  --ref-blue:#8ec3ff;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(104,216,255,0.26), transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(79,140,255,0.22), transparent 48%),
+    radial-gradient(circle at 50% 100%, rgba(107,124,255,0.18), transparent 38%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 58%, #eff7ff 100%);
+  min-height:100vh;
+  overscroll-behavior:none;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255,255,255,0.56), transparent 18%),
+    radial-gradient(circle at 82% 14%, rgba(255,255,255,0.30), transparent 16%),
+    radial-gradient(circle at 52% 88%, rgba(255,255,255,0.22), transparent 24%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 6px);
+  mix-blend-mode:screen;
+  opacity:.9;
+}
+.app-shell{
+  max-width:520px;
+  margin:0 auto;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+  padding-bottom:84px;
+}
+.blob{
+  position:fixed;
+  width:260px;height:260px;
+  border-radius:50%;
+  filter:blur(70px);
+  opacity:0.55;
+  z-index:0;
+  pointer-events:none;
+  transform:translateZ(0);
+}
+.blob.b1{background:var(--primary-2); top:-60px; right:-80px;}
+.blob.b2{background:var(--accent); bottom:10%; left:-100px; opacity:0.25;}
+
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:18px 20px 8px;
+  position:relative;z-index:2;
+}
+.topbar .back-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
+  border:1px solid rgba(255,255,255,0.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 24px rgba(23,50,79,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;color:var(--primary);
+  flex-shrink:0;
+  backdrop-filter:blur(36px) saturate(220%) brightness(1.06) contrast(1.12);
+  -webkit-backdrop-filter:blur(36px) saturate(220%) brightness(1.06) contrast(1.12);
+  -webkit-tap-highlight-color:transparent;
+}
+.topbar .back-btn.hidden{visibility:hidden;}
+.brand{
+  font-family:"ZCOOL KuaiLe",sans-serif;
+  font-size:20px;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.topbar .ph-time{margin-left:auto;font-size:12px;color:var(--ink-soft);}
+
+main{position:relative;z-index:2;padding:4px 20px 30px;}
+
+/* ---------- HOME ---------- */
+.hero{
+  padding:18px 4px 22px;
+}
+.hero h1{
+  font-family:"ZCOOL KuaiLe",sans-serif;
+  font-size:30px;line-height:1.35;margin:0 0 6px;
+}
+.hero p{margin:0;color:var(--ink-soft);font-size:14px;}
+
+.card-grid{
+  display:flex;flex-direction:column;gap:14px;
+}
+.test-card{
+  background:rgba(255,255,255,0.09);
+  border:1px solid rgba(255,255,255,0.28);
+  border-radius:var(--radius);
+  padding:18px;
+  display:flex;align-items:center;gap:14px;
+  backdrop-filter:blur(38px) saturate(220%) brightness(1.06) contrast(1.12);
+  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.06) contrast(1.12);
+  box-shadow:0 20px 48px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.68), inset 0 -1px 0 rgba(255,255,255,0.12);
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  position:relative;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.test-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.70), rgba(255,255,255,0.22) 28%, rgba(255,255,255,0.05) 62%, rgba(255,255,255,0.20));
+  pointer-events:none;
+}
+.test-card > *{position:relative;z-index:1;}
+.test-card:active{transform:scale(0.97);}
+.test-card .icon{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  box-shadow:0 6px 14px rgba(79,140,255,0.28);
+}
+.test-card .meta{flex:1;min-width:0;}
+.test-card .meta h3{margin:0 0 4px;font-size:16px;}
+.test-card .meta p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.test-card .tag{
+  font-size:11px;color:var(--primary);
+  background:rgba(79,140,255,0.10);
+  padding:2px 8px;border-radius:20px;display:inline-block;margin-top:6px;
+}
+.test-card .arrow{color:var(--primary-2);font-size:18px;flex-shrink:0;}
+
+.footer-note{
+  text-align:center;color:var(--ink-soft);font-size:11.5px;
+  padding:18px 30px 6px;line-height:1.6;
+}
+
+/* ---------- QUIZ ---------- */
+.progress-wrap{margin:6px 0 22px;}
+.progress-bar{
+  height:8px;border-radius:8px;background:rgba(79,140,255,0.12);overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:8px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  transition:width .35s ease;
+}
+.progress-text{font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:right;}
+
+.test-intro{
+  background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+  border:1px solid rgba(255,255,255,0.40);
+  border-radius:var(--radius);
+  padding:22px;
+  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
+  position:relative;
+  overflow:hidden;
+}
+.test-intro::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
+  pointer-events:none;
+}
+.test-intro > *{position:relative;z-index:1;}
+.test-intro h2{margin:0 0 10px;font-size:20px;}
+.test-intro p{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px;}
+.test-intro .scale-hint{
+  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));border-radius:14px;padding:12px 14px;
+  font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;
+}
+.btn-primary{
+  display:block;width:100%;border:none;border-radius:16px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  color:#fff;font-size:16px;font-weight:700;padding:14px 0;cursor:pointer;
+  box-shadow:0 10px 22px rgba(79,140,255,0.22), inset 0 1px 0 rgba(255,255,255,0.38);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary:active{transform:scale(0.98);}
+.btn-secondary{
+  display:block;width:100%;border:1px solid rgba(255,255,255,0.28);border-radius:16px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));color:var(--primary);font-size:15px;font-weight:600;
+  padding:13px 0;cursor:pointer;margin-top:10px;
+  backdrop-filter:blur(28px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.06);
+  box-shadow:0 12px 24px rgba(23,50,79,0.08), inset 0 1px 0 rgba(255,255,255,0.60), inset 0 -1px 0 rgba(255,255,255,0.10);
+  -webkit-tap-highlight-color:transparent;
+}
+
+.question-card{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.28);
+  border-radius:var(--radius);
+  padding:24px 20px;
+  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
+  min-height:200px;
+  position:relative;
+  overflow:hidden;
+}
+.question-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
+  pointer-events:none;
+}
+.question-card > *{position:relative;z-index:1;}
+.q-index{font-size:12px;color:var(--primary-2);font-weight:700;margin-bottom:10px;letter-spacing:1px;}
+.q-text{font-size:17.5px;line-height:1.6;margin:0 0 22px;font-weight:600;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.option-btn{
+  text-align:left;
+  border:1.5px solid rgba(255,255,255,0.26);
+  background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+  border-radius:14px;
+  padding:13px 16px;
+  font-size:14.5px;color:var(--ink);
+  cursor:pointer;
+  transition:all .15s ease;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;gap:10px;
+  backdrop-filter:blur(30px) saturate(210%) brightness(1.04) contrast(1.08);
+  -webkit-backdrop-filter:blur(30px) saturate(210%) brightness(1.04) contrast(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.38);
+}
+.option-btn .dot{
+  width:10px;height:10px;border-radius:50%;border:2px solid var(--primary);flex-shrink:0;
+}
+.option-btn:active{transform:scale(0.98);}
+.option-btn.selected{
+  background:linear-gradient(90deg,rgba(79,140,255,0.26),rgba(104,216,255,0.20));
+  border-color:rgba(104,216,255,0.65);
+  box-shadow:0 12px 24px rgba(79,140,255,0.16), inset 0 1px 0 rgba(255,255,255,0.38);
+}
+.option-btn.selected .dot{background:var(--primary-2);}
+
+/* ---------- RESULT ---------- */
+.result-head{text-align:center;padding:10px 0 6px;}
+.result-head .eyebrow{font-size:12px;color:var(--primary-2);font-weight:700;letter-spacing:2px;}
+.result-head h2{
+  font-family:"ZCOOL KuaiLe",sans-serif;
+  font-size:28px;margin:6px 0 8px;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.result-head .sub{font-size:13.5px;color:var(--ink-soft);}
+
+.result-card{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.28);
+  border-radius:var(--radius);
+  padding:20px;
+  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
+  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
+  margin-top:16px;
+  position:relative;
+  overflow:hidden;
+}
+.result-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
+  pointer-events:none;
+}
+.result-card > *{position:relative;z-index:1;}
+.result-card h4{margin:0 0 12px;font-size:14.5px;color:var(--primary);display:flex;align-items:center;gap:6px;}
+.result-card h4 .bar{width:4px;height:14px;border-radius:3px;background:var(--primary-2);display:inline-block;}
+.result-card p{font-size:14px;line-height:1.8;margin:0;color:var(--ink);}
+.legend{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:12px;color:var(--ink-soft);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.legend .sw{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+.dim-bar-row{margin-bottom:14px;}
+.dim-bar-row .label-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.dim-bar-row .label-line span:last-child{color:var(--primary-2);font-weight:700;}
+.dim-bar-track{height:10px;border-radius:8px;background:rgba(79,140,255,0.10);overflow:hidden;}
+.dim-bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--primary-2));}
+
+.pole-row{margin-bottom:16px;}
+.pole-row .labels{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;}
+.pole-row .labels .left{color:var(--accent);}
+.pole-row .labels .right{color:var(--primary-2);}
+.pole-track{height:14px;border-radius:10px;overflow:hidden;display:flex;background:rgba(0,0,0,0.04);}
+.pole-fill-left{background:var(--accent);}
+.pole-fill-right{background:linear-gradient(90deg,var(--primary),var(--primary-2));}
+.pole-pct{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:4px;}
+
+.detail-list{display:flex;flex-direction:column;gap:12px;margin-top:14px;}
+.detail-item{
+  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));border-radius:14px;padding:12px 14px;
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(18px) saturate(180%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+}
+.detail-item .t{font-size:13.5px;font-weight:700;color:var(--primary);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.detail-item .t .dot2{width:7px;height:7px;border-radius:50%;background:var(--primary-2);display:inline-block;}
+.detail-item p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0;}
+
+.btn-row{display:flex;gap:10px;margin-top:22px;}
+.btn-row .btn-primary,.btn-row .btn-secondary{margin-top:0;}
+
+.disclaimer-pill{
+  text-align:center;font-size:11px;color:var(--ink-soft);
+  margin-top:22px;padding:10px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+}
+
+canvas{display:block;margin:0 auto;max-width:100%;filter:drop-shadow(0 10px 28px rgba(23,50,79,0.08));}
+
+.view{display:none;}
+.view.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+@media (prefers-reduced-motion: reduce){
+  .view.active{animation:none;}
+  .test-card,.option-btn,.btn-primary{transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="back-btn hidden" id="backBtn" onclick="goBack()">←</div>
+    <div class="brand">心镜 · 自我探索</div>
+  </div>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <h1>遇见更懂自己的<br>那一面</h1>
+        <p>六个基于心理学理论改编的趣味测试，了解你的人格、依恋与爱情倾向。</p>
+      </div>
+      <div class="card-grid" id="homeCardGrid"></div>
+      <div class="footer-note">所有测试结果均为简化版娱乐测评，不能替代专业心理评估，仅供娱乐参考。</div>
+    </section>
+
+    <!-- INTRO VIEW -->
+    <section class="view" id="view-intro">
+      <div class="test-intro" id="introBody"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section class="view" id="view-quiz">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-text" id="progressText"></div>
+      </div>
+      <div class="question-card">
+        <div class="q-index" id="qIndex"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section class="view" id="view-result">
+      <div class="result-head">
+        <div class="eyebrow" id="resultEyebrow"></div>
+        <h2 id="resultTitle"></h2>
+        <div class="sub" id="resultSub"></div>
+      </div>
+      <div id="resultChartCard"></div>
+      <div id="resultSummaryCard"></div>
+      <div id="resultDetailCard"></div>
+      <div class="btn-row">
+        <button class="btn-secondary" style="flex:1" onclick="retakeCurrent()">重新测试</button>
+        <button class="btn-primary" style="flex:1" onclick="goHome()">返回首页</button>
+      </div>
+      <div class="disclaimer-pill">本结果基于简化心理学量表生成，仅供娱乐与自我探索参考，不作为诊断依据。</div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   通用 5 点李克特量表（用于陈述句类题目）
+========================================================= */
+var LIKERT5 = [
+  {label:"完全认同", value:5},
+  {label:"部分认同", value:4},
+  {label:"中立", value:3},
+  {label:"部分不认同", value:2},
+  {label:"完全不认同", value:1}
+];
+
+/* 性取向测试专用 7 档量表（非陈述句，描述吸引方向） */
+var ORIENT7 = [
+  {label:"完全偏向异性", value:0},
+  {label:"明显偏向异性", value:1},
+  {label:"略偏异性", value:2},
+  {label:"两者皆有 / 无明显偏向", value:3},
+  {label:"略偏同性", value:4},
+  {label:"明显偏向同性", value:5},
+  {label:"完全偏向同性", value:6}
+];
+
+/* =========================================================
+   题库数据
+========================================================= */
+
+// ---------- 1. MBTI ----------
+var MBTI_Q = [
+  {dim:"EI", a:"主动找人聊天，越多人越兴奋", b:"等熟人来找我，更喜欢小范围交流"},
+  {dim:"EI", a:"出门social让我恢复精力", b:"独自待在家让我恢复精力"},
+  {dim:"EI", a:"我喜欢边说边想，说出来更清晰", b:"我喜欢先想清楚再说出来"},
+  {dim:"EI", a:"陌生环境我会很快主动融入", b:"陌生环境我会先观察再行动"},
+  {dim:"EI", a:"长时间独处会让我感到无聊或不安", b:"长时间独处会让我感到放松满足"},
+  {dim:"EI", a:"朋友形容我外向爱热闹", b:"朋友形容我安静有内涵"},
+  {dim:"EI", a:"工作中我更喜欢团队讨论碰撞想法", b:"工作中我更喜欢独立深入钻研"},
+  {dim:"SN", a:"学新知识我更关注具体步骤和实例", b:"学新知识我更关注背后的原理和可能性"},
+  {dim:"SN", a:"描述一件事我倾向讲清楚细节经过", b:"描述一件事我倾向讲整体感觉和意义"},
+  {dim:"SN", a:"我更信任亲眼所见的事实", b:"我更信任直觉和灵感"},
+  {dim:"SN", a:"计划旅行我喜欢提前查好攻略路线", b:"计划旅行我喜欢随性走到哪算哪"},
+  {dim:"SN", a:"我更容易被实用的东西吸引", b:"我更容易被有创意/抽象的想法吸引"},
+  {dim:"SN", a:"别人说我务实靠谱", b:"别人说我脑洞大有想象力"},
+  {dim:"SN", a:"解决问题时我倾向参考过去经验", b:"解决问题时我倾向尝试全新角度"},
+  {dim:"TF", a:"朋友找我倾诉，我会帮他分析问题出在哪", b:"朋友找我倾诉，我会先共情陪着他难过"},
+  {dim:"TF", a:"做决定时我更看重逻辑是否合理", b:"做决定时我更看重是否符合大家的感受"},
+  {dim:"TF", a:"被指出错误时，我先看对方说得对不对", b:"被指出错误时，我会先感受到一点受伤"},
+  {dim:"TF", a:"我更欣赏公正客观的人", b:"我更欣赏有温度善解人意的人"},
+  {dim:"TF", a:"吵架时我更容易讲道理讲赢为止", b:"吵架时我更容易顾及关系不想伤感情"},
+  {dim:"TF", a:"评价一件作品我看重结构是否严谨", b:"评价一件作品我看重是否打动人心"},
+  {dim:"TF", a:"别人说我理性冷静", b:"别人说我感性温柔"},
+  {dim:"JP", a:"我的日常状态是有计划按部就班", b:"我的日常状态是随性灵活看情况"},
+  {dim:"JP", a:"deadline前我通常早早做完", b:"deadline前我压线甚至超时也没关系"},
+  {dim:"JP", a:"旅行打包行李我会列清单一项项准备", b:"旅行打包行李我会出发前随手一塞"},
+  {dim:"JP", a:"计划被打乱我会感到不适想恢复秩序", b:"计划被打乱我会无所谓顺势调整"},
+  {dim:"JP", a:"我更喜欢确定的安排", b:"我更喜欢开放的可能性"},
+  {dim:"JP", a:"我的房间/桌面通常整洁有序", b:"我的房间/桌面比较随意但自己找得到"},
+  {dim:"JP", a:"做事我喜欢先定目标再执行", b:"做事我喜欢边走边看灵活调整"},
+
+  {dim:"EI", a:"参加活动后，我通常感觉充满能量", b:"参加活动后，我通常需要独处恢复能量"},
+  {dim:"EI", a:"陌生人多的场合，我更容易主动开口搭话", b:"陌生人多的场合，我更倾向等别人先开口"},
+  {dim:"EI", a:"我更喜欢开放式、人来人往的工作环境", b:"我更喜欢安静独立的工作空间"},
+  {dim:"EI", a:"思路卡住时，我倾向找人讨论碰撞灵感", b:"思路卡住时，我倾向自己安静琢磨"},
+  {dim:"EI", a:"我倾向在行动中思考、边做边调整", b:"我倾向想清楚后才开始行动"},
+  {dim:"EI", a:"长假我更想约朋友一起出去玩", b:"长假我更想宅在家或独自小范围活动"},
+  {dim:"EI", a:"我说话比较多，喜欢主动分享想法", b:"我说话比较少，倾向先倾听别人"},
+  {dim:"EI", a:"我更容易在和别人聊天中理清自己的想法", b:"我更容易在安静独处中理清自己的想法"},
+
+  {dim:"SN", a:"我更信赖可重复验证的经验", b:"我更信赖尚未被证实但有趣的设想"},
+  {dim:"SN", a:"阅读时我更关注具体情节和细节", b:"阅读时我更关注隐含的象征和意义"},
+  {dim:"SN", a:"给别人建议时，我倾向给出具体可执行的步骤", b:"给别人建议时，我倾向给出方向性的思路"},
+  {dim:"SN", a:"我更容易记住具体的数字和细节", b:"我更容易记住整体的印象和感觉"},
+  {dim:"SN", a:"面对新项目，我倾向先问具体怎么做", b:"面对新项目，我倾向先问为什么要做、有哪些可能性"},
+  {dim:"SN", a:"我更欣赏脚踏实地的实干家", b:"我更欣赏天马行空的梦想家"},
+  {dim:"SN", a:"我更容易被确凿的数据和事实说服", b:"我更容易被有逻辑的可能性推演说服"},
+  {dim:"SN", a:"我对未来倾向按现实条件规划", b:"我对未来倾向畅想各种可能性"},
+
+  {dim:"TF", a:"评价一个决定好不好，我更看重是否合理高效", b:"评价一个决定好不好，我更看重是否让大家都舒服"},
+  {dim:"TF", a:"朋友犯错时，我倾向直接指出问题所在", b:"朋友犯错时，我倾向先照顾对方情绪再说"},
+  {dim:"TF", a:"我更容易被严密的论证打动", b:"我更容易被真诚的情感表达打动"},
+  {dim:"TF", a:"团队意见冲突时，我更看重谁的方案更合理", b:"团队意见冲突时，我更看重如何让大家都不难受"},
+  {dim:"TF", a:"我做选择时更依赖客观分析利弊", b:"我做选择时更依赖内心的感受和价值观"},
+  {dim:"TF", a:"评价别人的作品，我会先说存在的问题和不足", b:"评价别人的作品，我会先说做得好的地方和用心程度"},
+  {dim:"TF", a:"我认为人与人之间最重要的是公平和讲道理", b:"我认为人与人之间最重要的是理解和包容"},
+  {dim:"TF", a:"面对道德困境，我更倾向按原则和规则判断", b:"面对道德困境，我更倾向按具体情境和情感判断"},
+
+  {dim:"JP", a:"我更喜欢提前规划好的生活状态", b:"我更喜欢随时可以调整的生活状态"},
+  {dim:"JP", a:"接到新任务，我会马上做计划安排进度", b:"接到新任务，我会先了解情况再慢慢推进"},
+  {dim:"JP", a:"我对截止日期的态度是尽量提前完成", b:"我对截止日期的态度是灵活看情况，不到最后不着急"},
+  {dim:"JP", a:"我的购物方式更接近提前做好清单", b:"我的购物方式更接近看到喜欢的就买"},
+  {dim:"JP", a:"多个选择摆在面前，我倾向尽快做决定", b:"多个选择摆在面前，我倾向保留选择看情况再定"},
+  {dim:"JP", a:"我更喜欢行程安排得明明白白的旅行方式", b:"我更喜欢走到哪算哪、随时调整的旅行方式"},
+  {dim:"JP", a:"我对规则的态度是规则就该被遵守", b:"我对规则的态度是可以根据情况灵活变通"},
+  {dim:"JP", a:"别人临时改变计划，我会有点不适应，希望按原计划", b:"别人临时改变计划，我无所谓，能很快适应新安排"}
+];
+var MBTI_POLE = {EI:["E","I"], SN:["S","N"], TF:["T","F"], JP:["J","P"]};
+var MBTI_TYPES = {
+  INTJ:["建筑师","理性而有远见，恋爱中重视精神共鸣，慢热但一旦投入会非常专一和长久。"],
+  INTP:["逻辑学家","喜欢独立思考与探索，恋爱中需要智力上的共鸣，不喜欢被过度束缚。"],
+  ENTJ:["指挥官","目标感强、自信果断，恋爱中偏主导型，欣赏同样独立有主见的伴侣。"],
+  ENTP:["辩论家","思维活跃、点子很多，恋爱中喜欢智力交锋，享受新鲜感和挑战。"],
+  INFJ:["提倡者","理想主义且敏感细腻，重视深度连接，慢热但情感投入很深。"],
+  INFP:["调停者","浪漫细腻、重视价值观契合，渴望找到真正理解自己的灵魂伴侣。"],
+  ENFJ:["教导者","热心体贴、善于经营关系，恋爱中很会照顾对方感受，重视共同成长。"],
+  ENFP:["探险家","热情自由、充满想象力，恋爱中浪漫多变，渴望被理解和欣赏。"],
+  ISTJ:["物流师","务实可靠、责任感强，恋爱中专一负责，重视承诺与稳定的关系节奏。"],
+  ISFJ:["守卫者","温柔体贴、默默付出，恋爱中很重视给对方安全感和细节关怀。"],
+  ESTJ:["总经理","直接果断、行动力强，恋爱中负责任，喜欢关系有明确的方向和定位。"],
+  ESFJ:["执政官","热情周到、人际敏锐，恋爱中很重视仪式感、陪伴和双方家庭的融合。"],
+  ISTP:["鉴赏家","独立冷静、动手能力强，恋爱中需要个人空间，行动常常胜于言语表达。"],
+  ISFP:["探险家(感性)","感性自由、审美独特，恋爱中重视当下的真实感受和氛围美感。"],
+  ESTP:["企业家","行动力爆棚、敢于冒险，恋爱中热烈直接，喜欢享受当下的乐趣。"],
+  ESFP:["表演者","开朗外向、活力四射，恋爱中浪漫热情，喜欢制造惊喜活跃氛围。"]
+};
+
+// ---------- 2. 恋爱脑测试 ----------
+var LOVEBRAIN_Q = [
+  "谈恋爱时，对方的一条消息能左右我一整天的心情",
+  "我会反复查看和TA的聊天记录",
+  "对方稍微冷淡，我就开始焦虑不安",
+  "我的情绪很大程度上由这段关系决定",
+  "我会因为TA的一句话开心很久或难过很久",
+  "比起独自快乐，我更需要TA的认可才感到幸福",
+  "TA的朋友圈/动态我会反复研究",
+  "恋爱中我容易患得患失",
+  "为了配合TA，我可以放弃自己原本的安排",
+  "恋爱后我的朋友聚会/个人爱好明显变少",
+  "我会迁就TA到忽略自己的真实感受",
+  "只要TA开心，我牺牲自己的需求也愿意",
+  "我很难在关系中表达\"不\"",
+  "恋爱中我容易忘记自己原本的目标和计划",
+  "我会无底线地包容TA的缺点",
+  "朋友说我恋爱后就像变了一个人",
+  "工作/学习时我会不自主地想起TA",
+  "我会反复脑补和TA未来的细节",
+  "没收到TA回复时我会忍不住一直看手机",
+  "我会过度解读TA的言行（哪怕只是小细节）",
+  "即使分开短暂时间也会很想念",
+  "脑子里经常循环播放和TA相关的片段",
+  "别人和我聊天，我也会不自觉提到TA",
+  "我很难在恋爱期间专注做别的事"
+];
+var LOVEBRAIN_DIMS = [
+  {key:"invest", label:"情感投入强度", range:[0,8]},
+  {key:"self", label:"自我丧失程度", range:[8,16]},
+  {key:"cognitive", label:"认知侵入程度", range:[16,24]}
+];
+var LOVEBRAIN_LEVELS = [
+  {max:48, title:"清醒型恋爱观", desc:"你在恋爱中依然保有清晰的自我边界，情绪不会被对方完全牵动，能理性看待关系中的起伏。这让你更容易拥有健康、可持续的亲密关系。"},
+  {max:72, title:"理性偏感性型", desc:"你会为爱投入情感，但大体上仍能照顾自己的生活和节奏。偶尔会因为对方患得患失，但整体在理性与感性之间保持着不错的平衡。"},
+  {max:96, title:"情感主导型", desc:"恋爱对你的情绪和生活影响较大，容易因为对方的一举一动而心情起伏，也容易在关系中不自觉地让步。建议多留一些时间和空间给自己。"},
+  {max:120, title:"重度恋爱脑型", desc:"你对恋爱投入极深，情绪、注意力甚至自我认同都很大程度依附在这段关系上。试着找回独立于关系之外的兴趣与目标，会让感情走得更稳更久。"}
+];
+
+// ---------- 3. 恋爱类型测试 Love Styles ----------
+var LOVESTYLE_Q = [
+  "第一次见面我就能感觉到\"有没有火花\"",
+  "外在吸引力对我开始一段恋爱非常重要",
+  "我相信一见钟情",
+  "我喜欢轰轰烈烈、充满激情的恋爱",
+  "我享受恋爱的过程，不急于定义关系",
+  "同时让几个人对我有好感，我觉得很正常",
+  "我不喜欢被恋爱\"绑住\"",
+  "恋爱对我来说更像一种有趣的体验而非承诺",
+  "我的恋爱关系几乎都是从友情慢慢发展来的",
+  "比起激情，我更看重彼此的默契和陪伴",
+  "和恋人在一起像朋友一样自然最重要",
+  "平淡但稳定的相处方式让我感到安心",
+  "我会理性评估对方的条件是否适合长期发展",
+  "价值观/生活规划匹配比心动感觉更重要",
+  "选择伴侣时我会考虑现实因素（如经济、家庭）",
+  "我更倾向选\"合适\"的人而非\"心动\"的人",
+  "我很容易因为TA和别人多说几句话而吃醋",
+  "没有TA的消息我会非常不安",
+  "我对这段关系患得患失、情绪起伏大",
+  "我需要不断确认TA是不是还爱我",
+  "只要TA幸福，我愿意牺牲自己的利益",
+  "我在恋爱中很少计较付出是否对等",
+  "看到TA开心，我的付出就值得了",
+  "我愿意无条件支持TA的梦想，即使要牺牲自己"
+];
+var LOVESTYLE_DIMS = [
+  {key:"eros", label:"Eros 浪漫型", range:[0,4], title:"浪漫型 Eros", desc:"你被外在吸引力和心动感强烈驱动，相信激情与一见钟情，渴望轰轰烈烈的爱情体验。"},
+  {key:"ludus", label:"Ludus 游戏型", range:[4,8], title:"游戏型 Ludus", desc:"你享受恋爱本身的过程而不急于承诺，喜欢保持自由和新鲜感，不喜欢被关系束缚。"},
+  {key:"storge", label:"Storge 友伴型", range:[8,12], title:"友伴型 Storge", desc:"你的爱情往往从友情自然生长而来，重视默契、陪伴和细水长流的稳定感。"},
+  {key:"pragma", label:"Pragma 实用型", range:[12,16], title:"实用型 Pragma", desc:"你会理性评估现实条件与匹配度，重视价值观和生活规划是否契合，择偶偏理性主导。"},
+  {key:"mania", label:"Mania 占有型", range:[16,20], title:"占有型 Mania", desc:"你在恋爱中情绪起伏较大，容易因不确定感而焦虑、嫉妒，渴望持续的爱的确认。"},
+  {key:"agape", label:"Agape 无私型", range:[20,24], title:"无私型 Agape", desc:"你愿意为对方的幸福付出和牺牲，很少计较得失，是利他和奉献型的爱情风格。"}
+];
+
+// ---------- 4. 依恋类型测试 ----------
+var ATTACH_Q = [
+  "我担心TA对我的感情不如我对TA的深",
+  "如果TA没有及时回复我会很焦虑",
+  "我经常需要TA的言语确认才安心",
+  "我害怕被TA抛弃",
+  "我对这段关系总是没有安全感",
+  "我会过度担心TA对我失去兴趣",
+  "当TA看起来心情不好，我会怀疑是不是我的问题",
+  "我需要频繁的亲密接触才感到被爱",
+  "分开一段时间我会非常不安",
+  "我很容易在关系中感到嫉妒",
+  "我害怕自己爱得比TA多",
+  "关系中的不确定性让我难以忍受",
+  "和TA太亲密会让我感到不自在",
+  "我不太习惯向TA表达自己的脆弱",
+  "我倾向于在情感上保持一定距离",
+  "遇到压力时我更想自己消化而不是找TA",
+  "我不喜欢过度依赖另一半",
+  "当TA想要更亲密时我会下意识想后退",
+  "我很少主动和TA分享内心真实想法",
+  "长期亲密关系让我觉得有点窒息",
+  "比起情感交流，我更看重个人空间",
+  "我习惯把感情藏起来，不轻易表露",
+  "我对\"完全依赖一个人\"感到警惕",
+  "即使关系很好，我也很难完全放下防备"
+];
+var ATTACH_RESULTS = {
+  secure:{title:"安全型依恋", desc:"你在亲密关系中既能投入情感，也能保持自我独立，对TA的爱有信心，也不害怕表达真实需求。这是最有利于长期稳定关系的依恋类型。"},
+  anxious:{title:"痴迷型依恋（焦虑型）", desc:"你很重视亲密关系，渴望确认和回应，但容易因为不确定感而焦虑、需要反复确认对方的爱。学习信任和自我安抚会帮助你更安心。"},
+  avoidant:{title:"疏离型依恋（回避型）", desc:"你重视独立空间，习惯把情感藏起来，亲密感上来时容易想后退。试着练习在安全的关系里多一点点暴露脆弱，会让连接更深。"},
+  fearful:{title:"恐惧型依恋（矛盾型）", desc:"你既渴望亲密又害怕受伤，常在靠近和远离之间摇摆。这种矛盾源于对关系既期待又不安，了解自己的模式是改善的第一步。"}
+};
+
+// ---------- 5. 性取向测试 ----------
+var ORIENT_Q = [
+  "我会对哪种性别的人产生\"想要更了解TA、和TA建立深厚情感连接\"的渴望？",
+  "我理想中的浪漫伴侣，性别倾向更偏向？",
+  "当我想象\"恋爱\"场景时，对象性别更多是？",
+  "我对哪种性别的人更容易产生心动感？",
+  "长期情感依赖对象，我更倾向是哪种性别？",
+  "回顾过去，让我心动过的人，性别比例更偏向？",
+  "在生理层面，我更容易被哪种性别的人吸引？",
+  "我对哪种性别的身体特征更感到有吸引力？",
+  "亲密接触（牵手、拥抱、亲吻）时，我更渴望对象是哪种性别？",
+  "哪种性别更容易引发我生理上的吸引感？",
+  "评判性吸引力时，我的偏好更偏向哪种性别？",
+  "回顾经历，让我产生身体吸引的对象性别比例？",
+  "我的浪漫/性幻想中，对象性别更多是？",
+  "做梦或脑补恋爱场景时，对象性别倾向？",
+  "看影视作品时，我更容易代入磕的CP中哪种性别向？",
+  "幻想中的亲密对象性别比例？",
+  "我更容易被哪种性别向的爱情故事打动？",
+  "私下幻想理想伴侣时，性别更偏向？",
+  "如果一定要给自己贴标签，我更认同的取向位置？",
+  "周围人对我取向的猜测和我自己的感受是否一致？",
+  "我对\"双性恋/泛性恋\"这类标签的认同程度更偏向？",
+  "我向他人介绍自己时，更倾向用哪种取向描述？",
+  "抛开外界看法，我内心更认同自己是？",
+  "综合所有经历，我给自己的取向定位大概是？"
+];
+var ORIENT_DIMS = [
+  {key:"emotional", label:"情感吸引方向", range:[0,6]},
+  {key:"physical", label:"身体吸引方向", range:[6,12]},
+  {key:"fantasy", label:"幻想内容倾向", range:[12,18]},
+  {key:"identity", label:"自我认同倾向", range:[18,24]}
+];
+var ORIENT_BUCKETS = [
+  {max:0.5, title:"异性恋倾向", desc:"你的情感、身体吸引与自我认同整体上较一致地偏向异性。"},
+  {max:1.5, title:"异性恋为主，偶有他向吸引", desc:"你以异性吸引为主导，但偶尔也会对同性产生情感或身体上的吸引。"},
+  {max:2.5, title:"双性恋倾向（偏异性）", desc:"你对两种性别都可能产生吸引，目前整体上略偏向异性。"},
+  {max:3.5, title:"双性恋倾向（均衡）", desc:"你对不同性别的吸引较为均衡，没有明显的单一偏向。"},
+  {max:4.5, title:"双性恋倾向（偏同性）", desc:"你对两种性别都可能产生吸引，目前整体上略偏向同性。"},
+  {max:5.5, title:"同性恋为主，偶有他向吸引", desc:"你以同性吸引为主导，但偶尔也会对异性产生情感或身体上的吸引。"},
+  {max:6.01, title:"同性恋倾向", desc:"你的情感、身体吸引与自我认同整体上较一致地偏向同性。"}
+];
+
+// ---------- 6. 年上年下恋爱倾向测试 ----------
+var AGEGAP_Q = [
+  "我希望伴侣能在生活上多照顾我",
+  "遇到困难时，我更希望有人替我兜底",
+  "我喜欢被引导、被安排的安心感",
+  "比起自己做决定，我更愿意听从更有经验的TA",
+  "我希望伴侣比我更成熟稳重",
+  "被宠爱、被保护的感觉对我很重要",
+  "我倾向依赖伴侣解决现实问题",
+  "我喜欢在关系中扮演\"被照顾\"的角色",
+  "我喜欢在关系中主动安排和决定",
+  "我享受照顾、引导伴侣成长的感觉",
+  "看到伴侣依赖我，会让我有成就感",
+  "我更倾向选择比我年轻/经验少的伴侣",
+  "我喜欢在关系中承担\"领路人\"角色",
+  "教会TA一些TA不懂的东西让我很有满足感",
+  "我天然倾向在关系中负主要责任",
+  "我喜欢被依赖、被需要的感觉",
+  "我更希望伴侣和我处于相似的人生阶段",
+  "共同成长、一起摸索的过程对我很重要",
+  "我更看重彼此能平等对话、互相理解",
+  "年龄差太大会让我担心价值观不同步",
+  "我希望两人在关系中是势均力敌的",
+  "共同的时代记忆/共同语言对我很重要",
+  "我不喜欢关系中有明显的\"高低\"角色感",
+  "同龄人之间的恋爱让我更有安全感"
+];
+var AGEGAP_DIMS = [
+  {key:"cared", label:"被照顾需求", range:[0,8]},
+  {key:"dominant", label:"主导掌控倾向", range:[8,16]},
+  {key:"peer", label:"同龄共鸣需求", range:[16,24]}
+];
+var AGEGAP_RESULTS = {
+  cared:{title:"恋姐恋哥型", desc:"你在关系中渴望被理解、被照顾、被引导，更欣赏成熟稳重、有阅历的伴侣，年长一些的对象往往能给你更强的安全感。"},
+  dominant:{title:"恋弟恋妹型", desc:"你享受在关系中扮演照顾者和引路人的角色，年轻、需要陪伴成长的伴侣会让你更有满足感和存在价值。"},
+  peer:{title:"同龄伴侣型", desc:"你更看重势均力敌、平等对话的关系，希望和伴侣处于相似的人生阶段，一起成长、互相理解最让你安心。"},
+  balanced:{title:"灵活适配型", desc:"你对伴侣的年龄没有特别强烈的偏好，更看重两人之间真实的契合度，年上、年下或同龄都可能是合适的人。"}
+};
+
+// ---------- 7. 暗黑人格测试 Dark Tetrad ----------
+var DARK_Q = [
+  "我会为了达到目的而隐藏自己的真实意图",
+  "我善于利用他人来实现自己的计划",
+  "我认为奉承讨好是达成目标的有效手段",
+  "我习惯把关系当作可以用来交换利益的资源",
+  "我不会轻易透露自己的真实想法，以保留主动权",
+  "在必要时，我会用一些手段让别人按我的想法做事",
+  "我认为\"会做人\"比\"诚实\"更重要",
+  "我认为自己应该获得比大多数人更多的关注",
+  "我喜欢成为话题和关注的中心",
+  "我觉得自己比身边大多数人更优秀",
+  "被别人称赞会让我感到理所当然",
+  "我很难接受别人的批评意见",
+  "我认为自己注定会做出一些了不起的事",
+  "我希望别人能看到并认可我的与众不同",
+  "看到别人受挫，我不太会有强烈的同情心",
+  "我做事时很少考虑会不会伤害到别人",
+  "我很少为自己做过的错事感到内疚",
+  "我容易冲动行事，不太考虑后果",
+  "别人的情绪问题对我来说没那么有感染力",
+  "我觉得规则和道德有时候只是束缚",
+  "我做决定时主要看结果，不太纠结过程是否伤人",
+  "看到别人因为我的言语而难受，我会有一点满足感",
+  "我有时会故意调侃/刺激别人，看他们的反应",
+  "竞争中让对方显得很尴尬/难堪，会让我有点愉悦",
+  "我喜欢看一些带有惊吓/整人成分的搞笑视频",
+  "在游戏/辩论中\"碾压\"对手会给我额外的快感",
+  "偶尔我会享受别人因为我而感到不安的瞬间",
+  "我不太介意自己的言行让某些人感到不舒服"
+];
+var DARK_DIMS = [
+  {key:"mach", label:"操控倾向", range:[0,7]},
+  {key:"narc", label:"自恋倾向", range:[7,14]},
+  {key:"psyc", label:"冷酷倾向", range:[14,21]},
+  {key:"sad", label:"日常施虐倾向", range:[21,28]}
+];
+var DARK_BAND_TEXT = [
+  ["操控倾向较低，你较少使用策略性手段影响他人。","操控倾向中等，你会在必要场合使用一些社交策略，这是较常见的水平。","操控倾向较突出，你更倾向有策略地影响他人达成目标，可以留意这是否会让身边人感到被算计。"],
+  ["自恋倾向较低，你不太需要外部认可来确认自身价值。","自恋倾向中等，你有一定的自我肯定需求，这是普遍水平。","自恋倾向较突出，你对关注和认可的需求较强，也可能更难接受批评。"],
+  ["冷酷/同理心缺失倾向较低，你通常容易体会他人的感受。","该倾向中等，你在大多数情况下能兼顾他人感受。","该倾向较突出，你可能较少被他人情绪影响，做决定时更看结果而非过程。"],
+  ["日常施虐倾向较低，你很少从他人的不适中获得快感。","该倾向中等，偶尔的调侃/竞争快感是常见的。","该倾向较突出，你可能更容易从他人的尴尬或不适中获得满足感，值得留意这是否影响你的人际关系。"]
+];
+
+// ---------- 8. 性欲望测试 Sexual Desire Inventory ----------
+var SEX_Q = [
+  "我经常渴望和伴侣发生亲密的性接触",
+  "即使最近性生活已经比较频繁，我仍然会想要更多",
+  "想到伴侣，我会很自然产生想亲密的冲动",
+  "没有性生活的日子，我会感到明显的缺失感",
+  "我常常主动想要和伴侣开始亲密接触",
+  "我对和伴侣保持稳定的性生活有较强的需求",
+  "即使很累，只要有机会，我还是会有亲密的冲动",
+  "即使没有伴侣或伴侣不在身边，我依然会有性方面的冲动",
+  "我会主动通过自我满足的方式回应自己的性需求",
+  "性方面的念头会不依赖外部对象自然地出现",
+  "我对自己的性兴趣保持着比较稳定的关注",
+  "即使单身一段时间，我的性欲望也不会明显减退",
+  "我的性驱力更多来自身体本身的状态，而不只是对象的吸引",
+  "我能感觉到自己的性欲望会随精力/压力状态起伏，但基本持续存在"
+];
+var SEX_DIMS = [
+  {key:"dyadic", label:"二人欲望", range:[0,7]},
+  {key:"solitary", label:"自我欲望", range:[7,14]}
+];
+var SEX_BAND_TEXT = [
+  ["二人欲望水平较低，性亲密在你的关系需求中占比不高。","二人欲望水平中等，处于较常见的区间。","二人欲望水平较高，亲密接触对你来说是关系中比较重要的部分。"],
+  ["自我欲望水平较低，性驱力对你的影响比较有限。","自我欲望水平中等，处于较常见的区间。","自我欲望水平较高，你的性驱力相对独立且持续。"]
+];
+
+// ---------- 9. 九型人格测试 Enneagram ----------
+var ENNEAGRAM_Q = [
+  "我对\"做对的事\"有很高的标准，也会因此自我批评",
+  "我很难忍受不完美或马虎的结果",
+  "我常常觉得自己有责任让事情变得更好",
+  "别人的小错误会让我忍不住想纠正",
+  "我很容易察觉到别人的需要，并主动提供帮助",
+  "我常常把别人的需求放在自己前面",
+  "被别人需要会让我感到自己有价值",
+  "我很难直接说出自己的需求，怕给别人添麻烦",
+  "我很看重外在的成就和别人对我的认可",
+  "我习惯把自己最好的一面展示给别人",
+  "失败或落后会让我感到强烈的不安",
+  "我会为了达成目标全力以赴，甚至忽略休息",
+  "我觉得自己和大多数人不太一样，情感更丰富细腻",
+  "我容易被自己的情绪深深影响，起伏较大",
+  "我渴望被真正理解，但又常觉得别人不懂我",
+  "美感和独特性对我来说非常重要",
+  "我更喜欢独立思考，不轻易依赖他人",
+  "我倾向先观察和分析，再决定要不要参与",
+  "和人长时间相处会让我感到精力被消耗",
+  "我习惯把情绪藏起来，理性处理问题",
+  "我对潜在的风险和问题比较敏感警觉",
+  "没有明确的保障/规则会让我感到不安",
+  "我很重视值得信赖的人和稳定的关系",
+  "遇到不确定的情况，我容易反复权衡担忧",
+  "我喜欢追求新鲜刺激的体验，讨厌一成不变",
+  "遇到负面情绪时，我倾向转移注意力而不是直面它",
+  "我同时对很多事情感兴趣，很难只专注一件事",
+  "我害怕被束缚或被困在单一的选择里",
+  "我喜欢掌控局面，不喜欢被别人安排",
+  "面对冲突我倾向直接表达，不绕弯子",
+  "我认为展现脆弱是危险的，所以很少表露",
+  "我天然有保护自己和身边人的强烈意愿",
+  "我倾向避免冲突，更喜欢维持表面的和谐",
+  "别人吵架或紧张的氛围会让我很不舒服",
+  "我常常先顺着别人的意见，再慢慢表达自己的",
+  "我做决定时容易拖延，因为不想得罪任何一方"
+];
+var ENNEAGRAM_DIMS = [
+  {key:"1", label:"1号", range:[0,4]},
+  {key:"2", label:"2号", range:[4,8]},
+  {key:"3", label:"3号", range:[8,12]},
+  {key:"4", label:"4号", range:[12,16]},
+  {key:"5", label:"5号", range:[16,20]},
+  {key:"6", label:"6号", range:[20,24]},
+  {key:"7", label:"7号", range:[24,28]},
+  {key:"8", label:"8号", range:[28,32]},
+  {key:"9", label:"9号", range:[32,36]}
+];
+var ENNEAGRAM_INFO = {
+  "1":{name:"完美主义者", desc:"标准高、自我要求严格，渴望做\"对的事\"，也容易因此自我批评。"},
+  "2":{name:"助人者", desc:"敏锐察觉他人需求、习惯主动付出，渴望被需要和认可。"},
+  "3":{name:"成就者", desc:"目标感强、看重成就与认可，习惯展现自己最好的一面。"},
+  "4":{name:"个人主义者", desc:"情感丰富细腻，渴望被真正理解，珍视自己的独特性。"},
+  "5":{name:"调查者", desc:"独立理性、重视个人空间，倾向先观察分析再行动。"},
+  "6":{name:"忠诚者", desc:"警觉敏感、重视安全感和值得信赖的关系，遇事容易反复权衡。"},
+  "7":{name:"享乐主义者", desc:"追求新鲜刺激，热情乐观，倾向用行动转移负面情绪。"},
+  "8":{name:"挑战者", desc:"掌控力强、直接强势，不轻易表露脆弱。"},
+  "9":{name:"调停者", desc:"追求平和与和谐，倾向回避冲突，习惯优先顾及他人。"}
+};
+
+// ---------- 10. 国际情商测试 EQ ----------
+var EQ_Q = [
+  "我能很快察觉到自己情绪上的变化",
+  "我通常能分辨出自己当下感受是哪种具体情绪（而不只是\"心情不好\"）",
+  "我能从别人的表情/语气中看出他们的真实情绪",
+  "我能注意到别人欲言又止的情绪信号",
+  "我清楚知道是什么事件触发了我的情绪",
+  "我能分辨出别人是真心还是在掩饰真实感受",
+  "即使在嘈杂的环境，我也能感知到自己内心的情绪状态",
+  "我容易识别出别人情绪中细微的变化",
+  "即使心情很差，我也能让自己平静下来",
+  "遇到突发的负面情绪，我有办法让自己缓解",
+  "我不会让一时的坏情绪影响一整天的状态",
+  "生气时我能控制自己不说出过激的话",
+  "我能在压力很大的情况下保持相对冷静",
+  "失落时我能比较快地调整心态重新出发",
+  "我很少被情绪冲动支配做出后悔的决定",
+  "即使被激怒，我也能选择如何回应而不是被动反应",
+  "我会利用自己的情绪状态来帮助做决定",
+  "情绪低落时，我会用一些方法让自己重新进入状态",
+  "我能把负面情绪转化为推动自己做事的动力",
+  "面对困难任务，我会用积极情绪给自己打气",
+  "我善于利用直觉/情绪线索做判断",
+  "即使情绪不好，我也能专注完成手头的事",
+  "我会有意识地调整自己的情绪状态去适应不同场合",
+  "我能从过去的情绪经历中总结出对未来有用的东西",
+  "我能感受到身边人情绪的细微变化并做出回应",
+  "朋友难过时，我通常知道该怎么安慰他们",
+  "我擅长在群体中察觉气氛的微妙变化",
+  "别人开心或难过，我也会受到一定感染",
+  "我能根据对方情绪调整自己的说话方式",
+  "我容易理解别人行为背后的情绪原因",
+  "我擅长在冲突中察觉双方真正在意的点",
+  "我能在社交场合中读出\"没说出口\"的潜台词"
+];
+var EQ_DIMS = [
+  {key:"perception", label:"情绪感知", range:[0,8]},
+  {key:"regulation", label:"情绪管理", range:[8,16]},
+  {key:"utilization", label:"情绪运用", range:[16,24]},
+  {key:"social", label:"共情与社交情绪", range:[24,32]}
+];
+var EQ_BAND_TEXT = [
+  ["情绪感知能力有提升空间，可以多留意自己和他人情绪的细微变化。","情绪感知能力中等，能捕捉到大部分明显的情绪信号。","情绪感知能力较强，你对自己和他人的情绪变化很敏锐。"],
+  ["情绪管理能力有提升空间，负面情绪容易影响你的状态。","情绪管理能力中等，大多数时候能调节好自己的情绪。","情绪管理能力较强，即使在压力下也能较好地保持稳定。"],
+  ["情绪运用能力有提升空间，情绪信息较少被用来帮助决策。","情绪运用能力中等，有时会借助情绪线索做判断。","情绪运用能力较强，你善于把情绪转化为推动自己的力量。"],
+  ["共情与社交情绪感知有提升空间，可以多关注他人的情绪反馈。","共情能力中等，能感知到大部分明显的他人情绪。","共情能力较强，你很容易理解他人的情绪和处境。"]
+];
+
+// ---------- 11. 恋爱需求测试 Five Love Languages ----------
+var LOVELANG_Q = [
+  "听到对方夸我、肯定我，会让我特别有被爱的感觉",
+  "一句真诚的\"我爱你\"对我来说意义重大",
+  "我很在意伴侣是否会用语言表达对我的欣赏",
+  "比起行动，对方说出口的鼓励对我更有力量",
+  "没有听到肯定的话，我会觉得这段关系缺了点什么",
+  "和伴侣不被打扰地共处一段专属时间，让我感到被爱",
+  "我很重视和伴侣一起做事、全心投入彼此的时刻",
+  "比起礼物，我更想要的是对方陪在我身边的时间",
+  "如果对方总是很忙没空陪我，我会感到被忽略",
+  "一起做一件简单的事但对方全程心不在焉，会让我很失落",
+  "收到对方精心准备的礼物，会让我很感动",
+  "我会因为对方记得我提过的小心愿而觉得被爱",
+  "礼物对我来说代表着对方有把我放在心上",
+  "即使礼物很小，用心挑选也会让我很开心",
+  "重要的日子如果没有任何礼物，我会有点失落",
+  "看到伴侣主动帮我做事（比如分担家务），会让我感到被爱",
+  "我很看重对方是否会用实际行动支持我",
+  "伴侣愿意为我处理麻烦事，比说漂亮话更让我感动",
+  "我希望对方能主动注意到我需要帮忙的地方",
+  "如果对方说得好听但从不付诸行动，我会觉得没有安全感",
+  "一个拥抱或牵手，会让我立刻感到被爱和安心",
+  "身体上的亲近对我来说是重要的情感连接方式",
+  "我很享受和伴侣有肢体接触的日常瞬间",
+  "长时间没有任何身体接触，我会觉得有点疏离",
+  "比起说很多话，一个贴心的拥抱对我更有安慰作用"
+];
+var LOVELANG_DIMS = [
+  {key:"words", label:"肯定的言语", range:[0,5], title:"肯定的言语", desc:"你通过语言确认爱——一句真诚的赞美、鼓励或\"我爱你\"，比任何行动都更能让你感到被爱。"},
+  {key:"time", label:"精心的时刻", range:[5,10], title:"精心的时刻", desc:"你重视专属、不被打扰的相处时光，全心投入的陪伴比物质更让你感到被爱。"},
+  {key:"gifts", label:"接受礼物", range:[10,15], title:"接受礼物", desc:"用心挑选的礼物对你来说是\"被放在心上\"的证明，哪怕礼物很小也很有意义。"},
+  {key:"acts", label:"服务的行动", range:[15,20], title:"服务的行动", desc:"实际行动比语言更有说服力，伴侣主动分担、为你做事会让你感到被爱和安心。"},
+  {key:"touch", label:"身体的接触", range:[20,25], title:"身体的接触", desc:"一个拥抱、牵手或肢体上的亲近，对你来说是最直接、最有安全感的爱的表达方式。"}
+];
+
+// ---------- 12. 恋爱观测试 Relationship Belief Inventory ----------
+var RBI_Q = [
+  "如果两人经常意见不合，说明这段关系出了问题",
+  "真正合适的两个人应该很少吵架",
+  "争吵会对感情造成难以修复的伤害",
+  "如果伴侣和我意见不同，我会担心这是不是不合适的信号",
+  "一段健康的关系应该尽量避免冲突",
+  "如果对方真的爱我，应该能主动察觉我的需求，不用我说",
+  "需要把话说得很明白才能被理解，让我觉得对方不够懂我",
+  "真正心意相通的两个人，不用太多语言就能明白彼此",
+  "我希望伴侣能\"读懂\"我的暗示，而不是非要我说出口",
+  "总是要解释自己的想法，会让我觉得这段关系不够默契",
+  "一个人身上不喜欢的习惯，基本上很难真正改变",
+  "如果伴侣身上的某个问题持续出现，我会认为这就是他/她改不掉的本质",
+  "期待伴侣为关系做出大的改变是不现实的",
+  "人的性格和习惯基本是固定的，不会因为恋爱而改变",
+  "与其期待对方改变，不如接受现状或离开",
+  "我对理想中的亲密关系/亲密时刻有比较高的标准",
+  "如果亲密互动不够\"完美\"，我会感到失落或不满",
+  "我会担心自己在亲密关系中的表现是否足够好",
+  "我比较容易因为亲密关系中的小瑕疵而产生焦虑",
+  "我认为好的亲密关系应该是自然且没有尴尬的",
+  "我认为在恋爱关系中，男生和女生应该承担不同的角色分工",
+  "有些事情我觉得理应由男方/女方来主动承担",
+  "我对伴侣在关系中\"该做什么\"有一些基于性别的预期",
+  "如果对方没有按照\"该有的样子\"表现，我会觉得不太合适",
+  "我认为传统的男女分工在恋爱关系中依然比较合理"
+];
+var RBI_DIMS = [
+  {key:"conflict", label:"分歧即灾难", range:[0,5]},
+  {key:"mindread", label:"应该心有灵犀", range:[5,10]},
+  {key:"unchange", label:"伴侣不会变", range:[10,15]},
+  {key:"perfection", label:"亲密完美主义", range:[15,20]},
+  {key:"gender", label:"性别角色期待", range:[20,25]}
+];
+var RBI_BAND_TEXT = [
+  ["你不太认为分歧等于关系出问题，能较平和看待争吵。","对分歧的态度中等，偶尔会担心争吵意味着不合适。","你比较容易把分歧解读为关系出现问题的信号，这种信念容易放大争吵带来的焦虑。"],
+  ["你不太期待对方\"不说就懂\"，更习惯直接沟通。","对默契的期待中等，偶尔希望对方能主动察觉。","你比较期待伴侣能不言自明地理解你，这种信念有时会让沟通中的误解被放大。"],
+  ["你比较相信人是可以改变的，不会轻易给伴侣下定论。","对\"伴侣会不会变\"的态度中等。","你比较倾向认为伴侣的某些问题难以改变，这种信念有时会让人更早放弃磨合的可能性。"],
+  ["你对亲密关系的期待比较实际，不会因为小瑕疵而焦虑。","对亲密表现的期待中等。","你对亲密关系/亲密表现有较高的理想化期待，这种完美主义倾向有时会增加双方的压力。"],
+  ["你对关系中的性别角色分工持比较开放灵活的态度。","对性别角色分工的看法中等。","你对关系中的男女角色分工有比较固定的预期，这种预期可能和伴侣的实际想法产生差异。"]
+];
+
+// ---------- 13. 原生家庭模式测试 ----------
+var FAMILY_Q = [
+  "在我家里，表达情绪（比如难过、生气）是被允许的",
+  "家人之间会自然地表达关心和爱意",
+  "我小时候遇到挫折，家人会耐心倾听",
+  "家里气氛大体上是温暖、放松的",
+  "我可以在家人面前展现脆弱的一面",
+  "家人会认可我的感受，而不是否定它",
+  "我的很多重大决定（专业、交友等）都是父母决定的，不是我自己",
+  "父母对我的行为有非常严格细致的要求和规定",
+  "如果我和父母意见不一致，最终大多是听他们的",
+  "父母会过度干涉/打听我的私人生活",
+  "表达和父母不同的想法常常会引来批评或惩罚",
+  "我从小被要求\"听话\"，很少被鼓励自己做决定",
+  "家里经常发生争吵或冷战",
+  "家庭成员之间的矛盾常常通过吵架/发火解决",
+  "小时候我经常感受到家里气氛紧张",
+  "家人之间有矛盾时很少坐下来好好沟通",
+  "我目睹过家人之间激烈的争执",
+  "家里的矛盾经常没有真正解决，只是被搁置",
+  "即使我表达了情绪，家人也常常没什么反应",
+  "我的成就或努力很少得到家人的认可",
+  "小时候我有心事时，常常找不到人诉说",
+  "家人更关心我的成绩/表现，而不是我的感受",
+  "我很少记得被家人主动询问\"你今天还好吗\"",
+  "在情感上，我常常觉得自己是\"一个人\"长大的"
+];
+var FAMILY_DIMS = [
+  {key:"warm", label:"情感表达氛围", range:[0,6]},
+  {key:"control", label:"控制与自主", range:[6,12]},
+  {key:"conflict", label:"冲突处理模式", range:[12,18]},
+  {key:"neglect", label:"情感关注程度", range:[18,24]}
+];
+var FAMILY_TYPES = {
+  warm:{title:"温暖支持型", desc:"你成长的家庭氛围整体温暖、情感表达比较自由，这类背景通常有助于建立安全感和健康的亲密关系习惯。"},
+  control:{title:"高压控制型", desc:"你的原生家庭管教比较严格、控制感较强，这有时会让人在关系中习惯压抑自己的真实想法，或对\"被控制\"格外敏感。"},
+  conflict:{title:"冲突动荡型", desc:"你成长的家庭氛围中冲突较多或情绪起伏较大，这有时会让人在关系中对冲突格外敏感，习惯性回避矛盾或反应比较强烈。"},
+  neglect:{title:"情感忽视型", desc:"你的原生家庭在情感互动上比较少，情感需求未必总能被看见和回应，这有时会让人在关系中不太习惯表达需求，或难以清晰识别自己的情感。"}
+};
+
+/* =========================================================
+   测试总配置
+========================================================= */
+var TESTS = {
+  mbti:{
+    name:"MBTI人格测试", icon:"🧠",
+    desc:"探索你的能量来源、信息加工与决策方式，找到你的16型人格画像。",
+    tag:"60题 · 约11分钟",
+    optionType:"ab", questions:MBTI_Q
+  },
+  loveBrain:{
+    name:"恋爱脑测试", icon:"💭",
+    desc:"看看你在爱情里，是清醒理智，还是早已沦陷其中？",
+    tag:"24题 · 约4分钟",
+    optionType:"likert5", questions:LOVEBRAIN_Q
+  },
+  loveStyle:{
+    name:"恋爱类型测试", icon:"💘",
+    desc:"基于爱情色轮理论，找到你的专属恋爱风格画像。",
+    tag:"24题 · 约4分钟",
+    optionType:"likert5", questions:LOVESTYLE_Q
+  },
+  attachment:{
+    name:"依恋类型测试", icon:"🔗",
+    desc:"了解你在亲密关系中的焦虑与回避倾向，找到你的依恋类型。",
+    tag:"24题 · 约4分钟",
+    optionType:"likert5", questions:ATTACH_Q
+  },
+  orientation:{
+    name:"性取向测试", icon:"🌈",
+    desc:"从情感、身体、幻想与认同四个维度，探索你的吸引谱系位置。",
+    tag:"24题 · 约4分钟",
+    optionType:"orient7", questions:ORIENT_Q
+  },
+  ageGap:{
+    name:"年上年下倾向测试", icon:"🎂",
+    desc:"看看你在关系中更想被照顾，还是更想照顾别人？",
+    tag:"24题 · 约4分钟",
+    optionType:"likert5", questions:AGEGAP_Q
+  },
+  darkTetrad:{
+    name:"暗黑人格测试", icon:"🌑",
+    desc:"探索操控、自恋、冷酷与日常施虐四种亚临床人格特质的强弱。",
+    tag:"28题 · 约5分钟",
+    optionType:"likert5", questions:DARK_Q,
+    caution:"以下维度是连续性人格特征，并非疾病诊断，每个人都会在不同程度上具备，分数高也不代表有人格障碍。"
+  },
+  sexualDesire:{
+    name:"性欲望测试", icon:"🔥",
+    desc:"基于性欲望量表(SDI)，了解你的二人欲望与自我欲望水平。",
+    tag:"14题 · 约2分钟",
+    optionType:"likert5", questions:SEX_Q,
+    caution:"性欲望水平没有好坏对错，受激素、压力、关系状态、年龄等多重因素影响，和人品、忠诚度没有必然关联。"
+  },
+  enneagram:{
+    name:"九型人格测试", icon:"🧩",
+    desc:"基于Enneagram理论，找到你的核心动机与核心恐惧。",
+    tag:"36题 · 约6分钟",
+    optionType:"likert5", questions:ENNEAGRAM_Q
+  },
+  eq:{
+    name:"国际情商测试", icon:"💡",
+    desc:"基于情绪智力四因素模型，测出你的情绪感知、管理与共情水平。",
+    tag:"32题 · 约5分钟",
+    optionType:"likert5", questions:EQ_Q
+  },
+  loveLanguage:{
+    name:"恋爱需求测试", icon:"🎁",
+    desc:"基于爱的五种语言理论，找到你最渴望被爱的方式。",
+    tag:"25题 · 约4分钟",
+    optionType:"likert5", questions:LOVELANG_Q
+  },
+  relationshipBeliefs:{
+    name:"恋爱观测试", icon:"📖",
+    desc:"识别可能影响关系质量的潜在信念模式。",
+    tag:"25题 · 约4分钟",
+    optionType:"likert5", questions:RBI_Q
+  },
+  familyOrigin:{
+    name:"原生家庭模式测试", icon:"🏠",
+    desc:"探索成长的家庭氛围如何影响你现在的关系习惯。",
+    tag:"24题 · 约4分钟",
+    optionType:"likert5", questions:FAMILY_Q,
+    caution:"这个测试涉及童年回忆，如果某些题目让你感到不舒服，可以随时跳过或停止。结果不构成对你家庭的评判，也不能替代专业心理咨询。"
+  }
+};
+
+/* =========================================================
+   状态与导航
+========================================================= */
+var state = {currentTest:null, qIndex:0, answers:[], history:["home"]};
+
+function $(id){return document.getElementById(id);}
+function showView(id){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+  $(id).classList.add("active");
+  $("backBtn").classList.toggle("hidden", id==="view-home");
+}
+function goHome(){
+  state.history=["home"];
+  showView("view-home");
+}
+function goBack(){
+  if(state.history.length<=1){goHome();return;}
+  state.history.pop();
+  var prev = state.history[state.history.length-1];
+  if(prev==="home") showView("view-home");
+  else if(prev==="intro") showView("view-intro");
+  else if(prev==="quiz") showView("view-quiz");
+}
+
+/* ---------- 渲染首页卡片 ---------- */
+function renderHome(){
+  var grid = $("homeCardGrid");
+  grid.innerHTML = "";
+  Object.keys(TESTS).forEach(function(key){
+    var t = TESTS[key];
+    var card = document.createElement("div");
+    card.className="test-card";
+    card.onclick=function(){openIntro(key);};
+    card.innerHTML =
+      '<div class="icon">'+t.icon+'</div>'+
+      '<div class="meta"><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="tag">'+t.tag+'</span></div>'+
+      '<div class="arrow">›</div>';
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- 测试介绍页 ---------- */
+function scaleHintText(type){
+  if(type==="ab") return "题型说明：每题给出两种描述，请选择更符合你真实状态的一项。";
+  if(type==="orient7") return "题型说明：每题为 7 档量表，从\"完全偏向异性\"到\"完全偏向同性\"，请按真实感受选择。";
+  return "题型说明：每题为 5 档量表（完全不认同 / 有点不认同 / 中立 / 有点认同 / 完全认同），请凭直觉快速选择，不必过度思考。";
+}
+function openIntro(key){
+  state.currentTest = key;
+  var t = TESTS[key];
+  var body = $("introBody");
+  var cautionHtml = t.caution ? '<div class="scale-hint" style="background:rgba(79,140,255,0.12);margin-bottom:10px;">⚠️ '+t.caution+'</div>' : "";
+  body.innerHTML =
+    '<h2>'+t.icon+' '+t.name+'</h2>'+
+    '<p>'+t.desc+' 本测试共 '+t.questions.length+' 题，请根据真实感受作答，没有标准答案。</p>'+
+    cautionHtml+
+    '<div class="scale-hint">'+scaleHintText(t.optionType)+'</div>'+
+    '<button class="btn-primary" onclick="startQuiz()">开始测试</button>'+
+    '<button class="btn-secondary" onclick="goBack()">返回</button>';
+  state.history.push("intro");
+  showView("view-intro");
+}
+
+/* ---------- 答题流程 ---------- */
+function startQuiz(){
+  state.qIndex = 0;
+  state.answers = [];
+  state.history.push("quiz");
+  showView("view-quiz");
+  renderQuestion();
+}
+function retakeCurrent(){
+  startQuiz();
+}
+function renderQuestion(){
+  var t = TESTS[state.currentTest];
+  var qs = t.questions;
+  var i = state.qIndex;
+  var total = qs.length;
+
+  $("progressFill").style.width = Math.round((i/total)*100)+"%";
+  $("progressText").textContent = (i+1)+" / "+total;
+  $("qIndex").textContent = "第 "+(i+1)+" 题";
+
+  var optsHtml = "";
+  if(t.optionType==="ab"){
+    var q = qs[i];
+    $("qText").textContent = "下面哪一种描述更符合你？";
+    optsHtml += optionButtonHtml(q.a, "A");
+    optsHtml += optionButtonHtml(q.b, "B");
+  } else {
+    $("qText").textContent = qs[i];
+    var opts = t.optionType==="orient7" ? ORIENT7 : LIKERT5;
+    opts.forEach(function(o){
+      optsHtml += optionButtonHtml(o.label, o.value);
+    });
+  }
+  $("qOptions").innerHTML = optsHtml;
+}
+function optionButtonHtml(label, val){
+  return '<button class="option-btn" onclick="selectOption(\''+String(val).replace(/'/g,"")+'\')"><span class="dot"></span>'+label+'</button>';
+}
+function selectOption(val){
+  state.answers.push(val);
+  var t = TESTS[state.currentTest];
+  if(state.qIndex < t.questions.length-1){
+    state.qIndex++;
+    renderQuestion();
+  } else {
+    computeAndShowResult();
+  }
+}
+
+/* =========================================================
+   计分与结果渲染
+========================================================= */
+function sumRange(arr, range){
+  var s=0;
+  for(var i=range[0]; i<range[1]; i++){ s += Number(arr[i]); }
+  return s;
+}
+function avgRange(arr, range){
+  return sumRange(arr, range) / (range[1]-range[0]);
+}
+
+function computeAndShowResult(){
+  var key = state.currentTest;
+  var ans = state.answers;
+  var result;
+  if(key==="mbti") result = computeMBTI(ans);
+  else if(key==="loveBrain") result = computeLoveBrain(ans);
+  else if(key==="loveStyle") result = computeLoveStyle(ans);
+  else if(key==="attachment") result = computeAttachment(ans);
+  else if(key==="orientation") result = computeOrientation(ans);
+  else if(key==="ageGap") result = computeAgeGap(ans);
+  else if(key==="darkTetrad") result = computeDarkTetrad(ans);
+  else if(key==="sexualDesire") result = computeSexualDesire(ans);
+  else if(key==="enneagram") result = computeEnneagram(ans);
+  else if(key==="eq") result = computeEQ(ans);
+  else if(key==="loveLanguage") result = computeLoveLanguage(ans);
+  else if(key==="relationshipBeliefs") result = computeRelationshipBeliefs(ans);
+  else if(key==="familyOrigin") result = computeFamilyOrigin(ans);
+  renderResult(key, result);
+  state.history.push("result");
+  showView("view-result");
+}
+
+/* ---- MBTI ---- */
+function computeMBTI(ans){
+  var score = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  MBTI_Q.forEach(function(q,idx){
+    var poles = MBTI_POLE[q.dim];
+    var picked = ans[idx]==="A" ? poles[0] : poles[1];
+    score[picked]++;
+  });
+  var code =
+    (score.E>=score.I?"E":"I") +
+    (score.S>=score.N?"S":"N") +
+    (score.T>=score.F?"T":"F") +
+    (score.J>=score.P?"J":"P");
+  return {code:code, score:score};
+}
+
+/* ---- 恋爱脑 ---- */
+function computeLoveBrain(ans){
+  var dims = LOVEBRAIN_DIMS.map(function(d){
+    return {label:d.label, score:sumRange(ans, d.range), max:40};
+  });
+  var total = dims.reduce(function(s,d){return s+d.score;},0);
+  var level = LOVEBRAIN_LEVELS.find(function(l){return total<=l.max;}) || LOVEBRAIN_LEVELS[3];
+  return {dims:dims, total:total, level:level};
+}
+
+/* ---- 恋爱类型 ---- */
+function computeLoveStyle(ans){
+  var dims = LOVESTYLE_DIMS.map(function(d){
+    return {key:d.key, label:d.label, title:d.title, desc:d.desc, score:sumRange(ans, d.range), max:20};
+  });
+  var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
+  var top = sorted[0], second = sorted[1];
+  var mixed = (top.score-second.score) <= 2;
+  return {dims:dims, top:top, second:second, mixed:mixed};
+}
+
+/* ---- 依恋类型 ---- */
+function computeAttachment(ans){
+  var anxiety = avgRange(ans, [0,12]);
+  var avoidance = avgRange(ans, [12,24]);
+  var typeKey = (anxiety>=3 ? (avoidance>=3?"fearful":"anxious") : (avoidance>=3?"avoidant":"secure"));
+  return {anxiety:anxiety, avoidance:avoidance, typeKey:typeKey, info:ATTACH_RESULTS[typeKey]};
+}
+
+/* ---- 性取向 ---- */
+function computeOrientation(ans){
+  var dims = ORIENT_DIMS.map(function(d){
+    return {label:d.label, score:avgRange(ans, d.range), max:6};
+  });
+  var overall = dims.reduce(function(s,d){return s+d.score;},0)/dims.length;
+  var bucket = ORIENT_BUCKETS.find(function(b){return overall<=b.max;}) || ORIENT_BUCKETS[6];
+  return {dims:dims, overall:overall, bucket:bucket};
+}
+
+/* ---- 年上年下倾向 ---- */
+function computeAgeGap(ans){
+  var dims = AGEGAP_DIMS.map(function(d){
+    return {key:d.key, label:d.label, score:sumRange(ans, d.range), max:40};
+  });
+  var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
+  var top = sorted[0], second = sorted[1];
+  var typeKey = (top.score-second.score) <= 3 ? "balanced" : top.key;
+  return {dims:dims, typeKey:typeKey, info:AGEGAP_RESULTS[typeKey]};
+}
+
+/* ---- 通用：分段判断（低/中/高）---- */
+function bandOfScore(score, max){
+  var r = score/max;
+  if(r <= 0.46) return 0;
+  if(r <= 0.70) return 1;
+  return 2;
+}
+
+/* ---- 暗黑人格 ---- */
+function computeDarkTetrad(ans){
+  var dims = DARK_DIMS.map(function(d,i){
+    var score = sumRange(ans, d.range);
+    return {label:d.label, score:score, max:35, band:bandOfScore(score,35), bandText:DARK_BAND_TEXT[i]};
+  });
+  var top = dims.slice().sort(function(a,b){return b.score-a.score;})[0];
+  return {dims:dims, top:top};
+}
+
+/* ---- 性欲望 ---- */
+function computeSexualDesire(ans){
+  var dims = SEX_DIMS.map(function(d,i){
+    var score = sumRange(ans, d.range);
+    return {label:d.label, score:score, max:35, band:bandOfScore(score,35), bandText:SEX_BAND_TEXT[i]};
+  });
+  var total = dims.reduce(function(s,d){return s+d.score;},0);
+  var overallBand = bandOfScore(total, 70);
+  var overallText = ["整体欲望水平偏低","整体欲望水平中等","整体欲望水平偏高"][overallBand];
+  return {dims:dims, total:total, overallText:overallText};
+}
+
+/* ---- 九型人格 ---- */
+function computeEnneagram(ans){
+  var dims = ENNEAGRAM_DIMS.map(function(d){
+    return {key:d.key, label:d.label, score:sumRange(ans, d.range), max:20};
+  });
+  var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
+  var top = sorted[0], wing = sorted[1];
+  return {dims:dims, top:top, wing:wing, topInfo:ENNEAGRAM_INFO[top.key], wingInfo:ENNEAGRAM_INFO[wing.key]};
+}
+
+/* ---- 国际情商 ---- */
+function computeEQ(ans){
+  var dims = EQ_DIMS.map(function(d,i){
+    var score = sumRange(ans, d.range);
+    return {label:d.label, score:score, max:40, band:bandOfScore(score,40), bandText:EQ_BAND_TEXT[i]};
+  });
+  var total = dims.reduce(function(s,d){return s+d.score;},0);
+  var pct = Math.round(total/160*100);
+  return {dims:dims, total:total, pct:pct};
+}
+
+/* ---- 恋爱需求（爱的五种语言） ---- */
+function computeLoveLanguage(ans){
+  var dims = LOVELANG_DIMS.map(function(d){
+    return {key:d.key, label:d.label, title:d.title, desc:d.desc, score:sumRange(ans, d.range), max:25};
+  });
+  var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
+  var top = sorted[0], second = sorted[1];
+  var mixed = (top.score-second.score) <= 2;
+  return {dims:dims, top:top, second:second, mixed:mixed};
+}
+
+/* ---- 恋爱观（关系信念） ---- */
+function computeRelationshipBeliefs(ans){
+  var dims = RBI_DIMS.map(function(d,i){
+    var score = sumRange(ans, d.range);
+    return {label:d.label, score:score, max:25, band:bandOfScore(score,25), bandText:RBI_BAND_TEXT[i]};
+  });
+  return {dims:dims};
+}
+
+/* ---- 原生家庭模式 ---- */
+function computeFamilyOrigin(ans){
+  var dims = FAMILY_DIMS.map(function(d){
+    return {key:d.key, label:d.label, score:sumRange(ans, d.range), max:30};
+  });
+  var top = dims.slice().sort(function(a,b){return b.score-a.score;})[0];
+  return {dims:dims, typeKey:top.key, info:FAMILY_TYPES[top.key]};
+}
+
+/* =========================================================
+   结果页渲染
+========================================================= */
+function renderResult(key, r){
+  var t = TESTS[key];
+  $("resultEyebrow").textContent = t.name.toUpperCase();
+  var chartCard = $("resultChartCard");
+  var summaryCard = $("resultSummaryCard");
+  var detailCard = $("resultDetailCard");
+  chartCard.innerHTML=""; summaryCard.innerHTML=""; detailCard.innerHTML="";
+
+  if(key==="mbti"){
+    $("resultTitle").textContent = r.code;
+    $("resultSub").textContent = MBTI_TYPES[r.code][0];
+    chartCard.appendChild(buildPoleCard(r.score));
+    summaryCard.appendChild(buildSummaryCard("人格速写", MBTI_TYPES[r.code][1]));
+  }
+
+  if(key==="loveBrain"){
+    $("resultTitle").textContent = r.level.title;
+    $("resultSub").textContent = "总分 "+r.total+" / 120";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("结果解读", r.level.desc));
+    detailCard.appendChild(buildDimDetailCard(r.dims));
+  }
+
+  if(key==="loveStyle"){
+    $("resultTitle").textContent = r.mixed ? (r.top.title.split(" ")[0]+"+"+r.second.title.split(" ")[0]+" 混合型") : r.top.title;
+    $("resultSub").textContent = "你的主导爱情风格";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label.split(" ")[0], value:d.score, max:d.max};}), 0.5));
+    var desc = r.mixed ? (r.top.desc+" 同时，你也带有"+r.second.title.split(" ")[1]+"的特质："+r.second.desc) : r.top.desc;
+    summaryCard.appendChild(buildSummaryCard("结果解读", desc));
+    detailCard.appendChild(buildLoveStyleDetail(r.dims));
+  }
+
+  if(key==="attachment"){
+    $("resultTitle").textContent = r.info.title;
+    $("resultSub").textContent = "焦虑 "+r.anxiety.toFixed(1)+" / 5 · 回避 "+r.avoidance.toFixed(1)+" / 5";
+    chartCard.appendChild(buildAttachmentQuadrant(r.anxiety, r.avoidance));
+    summaryCard.appendChild(buildSummaryCard("结果解读", r.info.desc));
+  }
+
+  if(key==="orientation"){
+    $("resultTitle").textContent = r.bucket.title;
+    $("resultSub").textContent = "金赛量表参考值：约 "+r.overall.toFixed(1)+" / 6";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("结果解读", r.bucket.desc+" 性取向是流动且自我认同的，这个结果仅作为自我探索的参考，最终认同始终由你自己定义。"));
+  }
+
+  if(key==="ageGap"){
+    $("resultTitle").textContent = r.info.title;
+    $("resultSub").textContent = "你的关系角色倾向画像";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("结果解读", r.info.desc));
+  }
+
+  if(key==="darkTetrad"){
+    $("resultTitle").textContent = r.top.label+"最突出";
+    $("resultSub").textContent = "暗黑四联征得分概览";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("提示", "以下四项是连续分布的人格特质而非疾病诊断，几乎每个人都会在不同维度上有一定程度的体现，分数高也不等于存在人格障碍。"));
+    detailCard.appendChild(buildBandDetailCard(r.dims));
+  }
+
+  if(key==="sexualDesire"){
+    $("resultTitle").textContent = r.overallText;
+    $("resultSub").textContent = "二人欲望 "+r.dims[0].score+"/35 · 自我欲望 "+r.dims[1].score+"/35";
+    chartCard.appendChild(buildDimDetailCard(r.dims));
+    summaryCard.appendChild(buildSummaryCard("提示", "性欲望水平没有好坏对错，受激素、压力、关系满意度、年龄等多重因素影响，和人品、忠诚度没有必然关联。"));
+    detailCard.appendChild(buildBandDetailCard(r.dims));
+  }
+
+  if(key==="enneagram"){
+    $("resultTitle").textContent = r.top.key+"号 "+r.topInfo.name;
+    $("resultSub").textContent = "辅助翼型："+r.wing.key+"号 "+r.wingInfo.name;
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("主型解读", r.topInfo.desc));
+    var wingDims = [
+      {title:r.top.key+"号 "+r.topInfo.name, score:r.top.score, max:r.top.max, desc:r.topInfo.desc},
+      {title:r.wing.key+"号 "+r.wingInfo.name, score:r.wing.score, max:r.wing.max, desc:r.wingInfo.desc}
+    ];
+    detailCard.appendChild(buildLoveStyleDetail(wingDims));
+  }
+
+  if(key==="eq"){
+    $("resultTitle").textContent = "你的情商画像";
+    $("resultSub").textContent = "综合情商指数 约 "+r.pct+"%";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("提示", "本测试结果是相对水平参考，不是精确的智力测量，情商也会随练习和经历不断变化。"));
+    detailCard.appendChild(buildBandDetailCard(r.dims));
+  }
+
+  if(key==="loveLanguage"){
+    $("resultTitle").textContent = r.mixed ? (r.top.title+"+"+r.second.title) : r.top.title;
+    $("resultSub").textContent = "你最渴望被爱的方式";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    var desc = r.mixed ? (r.top.desc+" 同时，"+r.second.desc) : r.top.desc;
+    summaryCard.appendChild(buildSummaryCard("结果解读", desc));
+    detailCard.appendChild(buildLoveStyleDetail(r.dims));
+  }
+
+  if(key==="relationshipBeliefs"){
+    $("resultTitle").textContent = "你的恋爱观画像";
+    $("resultSub").textContent = "五种关系信念倾向";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("提示", "这些信念模式来自关系心理学研究，分数高低反映的是倾向强弱，不是对你恋爱观的评判，了解它们能帮助你更清楚自己在关系中的预期。"));
+    detailCard.appendChild(buildBandDetailCard(r.dims));
+  }
+
+  if(key==="familyOrigin"){
+    $("resultTitle").textContent = r.info.title;
+    $("resultSub").textContent = "原生家庭关系模式画像";
+    chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
+    summaryCard.appendChild(buildSummaryCard("结果解读", r.info.desc+" 这个结果不构成对你家庭的评判，也不能替代专业心理咨询，如果这些经历仍在持续影响你，欢迎寻求专业支持。"));
+    detailCard.appendChild(buildDimDetailCard(r.dims));
+  }
+}
+
+function buildSummaryCard(title, text){
+  var div = document.createElement("div");
+  div.className="result-card";
+  div.innerHTML = '<h4><span class="bar"></span>'+title+'</h4><p>'+text+'</p>';
+  return div;
+}
+
+function buildDimDetailCard(dims){
+  var div = document.createElement("div");
+  div.className="result-card";
+  var html = '<h4><span class="bar"></span>维度细分</h4>';
+  dims.forEach(function(d){
+    var pct = Math.round(d.score/d.max*100);
+    html += '<div class="dim-bar-row"><div class="label-line"><span>'+d.label+'</span><span>'+d.score+' / '+d.max+'</span></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:'+pct+'%"></div></div></div>';
+  });
+  div.innerHTML = html;
+  return div;
+}
+
+function buildLoveStyleDetail(dims){
+  var div = document.createElement("div");
+  div.className="result-card";
+  var html = '<h4><span class="bar"></span>全维度解读</h4><div class="detail-list">';
+  dims.forEach(function(d){
+    html += '<div class="detail-item"><div class="t"><span class="dot2"></span>'+d.title+' （'+d.score+'/'+d.max+'）</div><p>'+d.desc+'</p></div>';
+  });
+  html += '</div>';
+  div.innerHTML = html;
+  return div;
+}
+
+function buildBandDetailCard(dims){
+  var div = document.createElement("div");
+  div.className="result-card";
+  var html = '<h4><span class="bar"></span>维度解读</h4><div class="detail-list">';
+  dims.forEach(function(d){
+    var text = d.bandText ? d.bandText[d.band] : "";
+    html += '<div class="detail-item"><div class="t"><span class="dot2"></span>'+d.label+' （'+d.score+'/'+d.max+'）</div><p>'+text+'</p></div>';
+  });
+  html += '</div>';
+  div.innerHTML = html;
+  return div;
+}
+
+/* ---------- MBTI 极性条形图 ---------- */
+function buildPoleCard(score){
+  var div = document.createElement("div");
+  div.className="result-card";
+  var pairs = [
+    {l:"E 外向", r:"I 内向", lv:score.E, rv:score.I, lc:"left", rc:"right"},
+    {l:"S 感觉", r:"N 直觉", lv:score.S, rv:score.N},
+    {l:"T 思考", r:"F 情感", lv:score.T, rv:score.F},
+    {l:"J 判断", r:"P 知觉", lv:score.J, rv:score.P}
+  ];
+  var html = '<h4><span class="bar"></span>四维倾向对比</h4>';
+  pairs.forEach(function(p){
+    var total = p.lv+p.rv || 1;
+    var lp = Math.round(p.lv/total*100);
+    var rp = 100-lp;
+    html += '<div class="pole-row"><div class="labels"><span class="left">'+p.l+'</span><span class="right">'+p.r+'</span></div>'+
+      '<div class="pole-track"><div class="pole-fill-left" style="width:'+lp+'%"></div><div class="pole-fill-right" style="width:'+rp+'%"></div></div>'+
+      '<div class="pole-pct"><span>'+lp+'%</span><span>'+rp+'%</span></div></div>';
+  });
+  div.innerHTML = html;
+  return div;
+}
+
+/* ---------- 依恋象限图 ---------- */
+function buildAttachmentQuadrant(anxiety, avoidance){
+  var div = document.createElement("div");
+  div.className="result-card";
+  var size=260, pad=30;
+  var x = pad + (avoidance/5)*(size-2*pad);
+  var y = pad + (size-2*pad) - (anxiety/5)*(size-2*pad);
+  var html = '<h4><span class="bar"></span>焦虑 × 回避 坐标图</h4>';
+  html += '<svg width="100%" height="'+size+'" viewBox="0 0 '+size+' '+size+'" style="max-width:300px;display:block;margin:0 auto;">';
+  html += '<line x1="'+pad+'" y1="'+(size/2)+'" x2="'+(size-pad)+'" y2="'+(size/2)+'" stroke="rgba(79,140,255,0.35)" stroke-width="2"/>';
+  html += '<line x1="'+(size/2)+'" y1="'+pad+'" x2="'+(size/2)+'" y2="'+(size-pad)+'" stroke="rgba(79,140,255,0.35)" stroke-width="2"/>';
+  html += '<text x="'+pad+'" y="'+(size-8)+'" font-size="10" fill="#5f7388">低回避</text>';
+  html += '<text x="'+(size-pad-32)+'" y="'+(size-8)+'" font-size="10" fill="#5f7388">高回避</text>';
+  html += '<text x="'+(size/2-14)+'" y="16" font-size="10" fill="#5f7388">高焦虑</text>';
+  html += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#4f8cff" stroke="#fff" stroke-width="2"/>';
+  html += '</svg>';
+  html += '<div class="legend"><span><span class="sw" style="background:#4f8cff"></span>你的位置</span></div>';
+  div.innerHTML = html;
+  return div;
+}
+
+/* ---------- 雷达图（Canvas） ---------- */
+function buildRadarCard(dims, refRatio){
+  var div = document.createElement("div");
+  div.className="result-card";
+  div.innerHTML = '<h4><span class="bar"></span>维度雷达图</h4>';
+  var canvas = document.createElement("canvas");
+  canvas.className = "radar-canvas";
+  div.appendChild(canvas);
+
+  var legend = document.createElement("div");
+  legend.className="legend";
+  legend.innerHTML = '<span><span class="sw" style="background:#68d8ff"></span>参考基准线</span><span><span class="sw" style="background:#4f8cff"></span>你的测试值</span>';
+  div.appendChild(legend);
+
+  var ro = null;
+  var raf = 0;
+
+  function resizeAndDraw(){
+    if(raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){
+      var containerWidth = Math.max(260, Math.min(360, Math.floor(div.clientWidth || 300)));
+      var dpr = window.devicePixelRatio || 1;
+      canvas.style.width = "100%";
+      canvas.style.maxWidth = "360px";
+      canvas.style.height = containerWidth + "px";
+      canvas.width = Math.round(containerWidth * dpr);
+      canvas.height = Math.round(containerWidth * dpr);
+      drawRadar(canvas, dims, refRatio, containerWidth, dpr);
+    });
+  }
+
+  resizeAndDraw();
+
+  if(window.ResizeObserver){
+    ro = new ResizeObserver(resizeAndDraw);
+    ro.observe(div);
+  }else{
+    window.addEventListener("resize", resizeAndDraw);
+  }
+
+  canvas._cleanupRadar = function(){
+    if(ro) ro.disconnect();
+    if(raf) cancelAnimationFrame(raf);
+  };
+
+  return div;
+}
+
+function drawRadar(canvas, dims, refRatio, cssSize, dpr){
+  var ctx = canvas.getContext("2d");
+  var n = dims.length;
+  var cx = cssSize/2, cy = cssSize/2;
+  var labelFont = Math.max(11, Math.round(cssSize * 0.038));
+  var ringPadding = Math.max(42, Math.round(cssSize * 0.16));
+  var R = Math.max(40, Math.min(cx, cy) - ringPadding);
+
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.font = labelFont + "px 'Noto Sans SC', sans-serif";
+  ctx.fillStyle = "#5f7388";
+
+  function pt(i, ratio){
+    var angle = -Math.PI/2 + i*(2*Math.PI/n);
+    return {x: cx + Math.cos(angle)*R*ratio, y: cy + Math.sin(angle)*R*ratio};
+  }
+
+  for(var ring=1; ring<=4; ring++){
+    ctx.beginPath();
+    for(var i=0;i<n;i++){
+      var p = pt(i, ring/4);
+      if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(79,140,255,0.12)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  for(var i=0;i<n;i++){
+    var p = pt(i,1);
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(p.x,p.y);
+    ctx.strokeStyle = "rgba(79,140,255,0.12)";
+    ctx.stroke();
+    var lp = pt(i,1.18);
+    ctx.textAlign = Math.abs(lp.x-cx) < 6 ? "center" : (lp.x>cx ? "left" : "right");
+    ctx.fillText(dims[i].label, lp.x, lp.y + 4);
+  }
+
+  function drawSeries(ratios, fill, stroke){
+    ctx.beginPath();
+    for(var i=0;i<n;i++){
+      var p = pt(i, ratios[i]);
+      if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    for(var j=0;j<n;j++){
+      var pp = pt(j, ratios[j]);
+      ctx.beginPath();
+      ctx.arc(pp.x, pp.y, Math.max(2.5, cssSize * 0.011), 0, Math.PI*2);
+      ctx.fillStyle = stroke;
+      ctx.fill();
+    }
+  }
+
+  var refRatios = dims.map(function(){return refRatio;});
+  drawSeries(refRatios, "rgba(104,216,255,0.18)", "#68d8ff");
+
+  var userRatios = dims.map(function(d){return Math.max(0.04, Math.min(1, d.value/d.max));});
+  drawSeries(userRatios, "rgba(79,140,255,0.28)", "#4f8cff");
+}
+/* =========================================================
+   初始化
+========================================================= */
+renderHome();
+</script>
+</body>
+</html>
