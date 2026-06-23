@@ -8,70 +8,52 @@
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg-1:#eaf4ff;
-  --bg-2:#d6e9ff;
-  --primary:#4f8cff;
-  --primary-2:#68d8ff;
-  --accent:#6b7cff;
-  --ink:#17324f;
-  --ink-soft:#5f7388;
-  --card:rgba(255,255,255,0.08);
-  --card-strong:rgba(255,255,255,0.12);
-  --line:rgba(255,255,255,0.30);
-  --glass-hi:rgba(255,255,255,0.42);
-  --glass-lo:rgba(255,255,255,0.05);
+  --bg-1:#eef5ff;
+  --bg-2:#dce9fb;
+  --bg-3:#eaf2fc;
+  --primary:#2563eb;
+  --primary-2:#38bdf8;
+  --accent:#64748b;
+  --ink:#1e293b;
+  --ink-soft:#64748b;
+  --card:rgba(255,255,255,0.55);
+  --card-strong:rgba(255,255,255,0.74);
+  --line:rgba(37,99,235,0.16);
   --radius:22px;
-  --ref-blue:#8ec3ff;
+  --ref-line:#94a3b8;
+  --warn-bg:rgba(245,158,11,0.12);
+  --warn-text:#92400e;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
   font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
   color:var(--ink);
-  position:relative;
-  isolation:isolate;
   background:
-    radial-gradient(circle at 15% 0%, rgba(104,216,255,0.26), transparent 50%),
-    radial-gradient(circle at 90% 10%, rgba(79,140,255,0.22), transparent 48%),
-    radial-gradient(circle at 50% 100%, rgba(107,124,255,0.18), transparent 38%),
-    linear-gradient(160deg, var(--bg-1), var(--bg-2) 58%, #eff7ff 100%);
+    radial-gradient(circle at 15% 0%, rgba(56,189,248,0.30), transparent 55%),
+    radial-gradient(circle at 90% 10%, rgba(37,99,235,0.18), transparent 50%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 60%, var(--bg-3) 100%);
   min-height:100vh;
   overscroll-behavior:none;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(255,255,255,0.56), transparent 18%),
-    radial-gradient(circle at 82% 14%, rgba(255,255,255,0.30), transparent 16%),
-    radial-gradient(circle at 52% 88%, rgba(255,255,255,0.22), transparent 24%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 6px);
-  mix-blend-mode:screen;
-  opacity:.9;
 }
 .app-shell{
   max-width:520px;
   margin:0 auto;
   min-height:100vh;
   position:relative;
-  z-index:1;
   padding-bottom:84px;
 }
 .blob{
   position:fixed;
   width:260px;height:260px;
   border-radius:50%;
-  filter:blur(70px);
-  opacity:0.55;
+  filter:blur(64px);
+  opacity:0.5;
   z-index:0;
   pointer-events:none;
-  transform:translateZ(0);
 }
 .blob.b1{background:var(--primary-2); top:-60px; right:-80px;}
-.blob.b2{background:var(--accent); bottom:10%; left:-100px; opacity:0.25;}
+.blob.b2{background:var(--primary); bottom:10%; left:-100px; opacity:0.20;}
 
 .topbar{
   display:flex;align-items:center;gap:10px;
@@ -80,15 +62,13 @@ body::before{
 }
 .topbar .back-btn{
   width:36px;height:36px;border-radius:50%;
-  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
-  border:1px solid rgba(255,255,255,0.36);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 24px rgba(23,50,79,0.08);
+  background:var(--card-strong);
+  border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;
   font-size:18px;cursor:pointer;color:var(--primary);
   flex-shrink:0;
-  backdrop-filter:blur(36px) saturate(220%) brightness(1.06) contrast(1.12);
-  -webkit-backdrop-filter:blur(36px) saturate(220%) brightness(1.06) contrast(1.12);
   -webkit-tap-highlight-color:transparent;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .topbar .back-btn.hidden{visibility:hidden;}
 .brand{
@@ -115,43 +95,40 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 .card-grid{
   display:flex;flex-direction:column;gap:14px;
 }
+.section-divider{
+  display:flex;flex-direction:column;gap:2px;
+  margin:10px 4px 0;padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.section-divider span{font-size:14px;font-weight:700;color:var(--primary);}
+.section-divider small{font-size:11.5px;color:var(--ink-soft);}
 .test-card{
-  background:rgba(255,255,255,0.09);
-  border:1px solid rgba(255,255,255,0.28);
+  background:var(--card);
+  border:1px solid var(--line);
   border-radius:var(--radius);
   padding:18px;
   display:flex;align-items:center;gap:14px;
-  backdrop-filter:blur(38px) saturate(220%) brightness(1.06) contrast(1.12);
-  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.06) contrast(1.12);
-  box-shadow:0 20px 48px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.68), inset 0 -1px 0 rgba(255,255,255,0.12);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(37,99,235,0.10);
   cursor:pointer;
-  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  position:relative;
-  overflow:hidden;
+  transition:transform .15s ease, box-shadow .15s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.test-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, rgba(255,255,255,0.70), rgba(255,255,255,0.22) 28%, rgba(255,255,255,0.05) 62%, rgba(255,255,255,0.20));
-  pointer-events:none;
-}
-.test-card > *{position:relative;z-index:1;}
 .test-card:active{transform:scale(0.97);}
 .test-card .icon{
   width:52px;height:52px;border-radius:16px;
   display:flex;align-items:center;justify-content:center;
   font-size:26px;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  box-shadow:0 6px 14px rgba(79,140,255,0.28);
+  box-shadow:0 6px 14px rgba(37,99,235,0.30);
 }
 .test-card .meta{flex:1;min-width:0;}
 .test-card .meta h3{margin:0 0 4px;font-size:16px;}
 .test-card .meta p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
 .test-card .tag{
   font-size:11px;color:var(--primary);
-  background:rgba(79,140,255,0.10);
+  background:rgba(37,99,235,0.12);
   padding:2px 8px;border-radius:20px;display:inline-block;margin-top:6px;
 }
 .test-card .arrow{color:var(--primary-2);font-size:18px;flex-shrink:0;}
@@ -164,7 +141,7 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 /* ---------- QUIZ ---------- */
 .progress-wrap{margin:6px 0 22px;}
 .progress-bar{
-  height:8px;border-radius:8px;background:rgba(79,140,255,0.12);overflow:hidden;
+  height:8px;border-radius:8px;background:rgba(37,99,235,0.15);overflow:hidden;
 }
 .progress-fill{
   height:100%;border-radius:8px;
@@ -174,75 +151,42 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 .progress-text{font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:right;}
 
 .test-intro{
-  background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
-  border:1px solid rgba(255,255,255,0.40);
-  border-radius:var(--radius);
-  padding:22px;
-  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
-  position:relative;
-  overflow:hidden;
+  background:var(--card-strong);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(37,99,235,0.10);
 }
-.test-intro::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
-  pointer-events:none;
-}
-.test-intro > *{position:relative;z-index:1;}
 .test-intro h2{margin:0 0 10px;font-size:20px;}
 .test-intro p{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px;}
 .test-intro .scale-hint{
-  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));border-radius:14px;padding:12px 14px;
+  background:rgba(37,99,235,0.08);border-radius:14px;padding:12px 14px;
   font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;
 }
 .btn-primary{
   display:block;width:100%;border:none;border-radius:16px;
   background:linear-gradient(90deg,var(--primary),var(--primary-2));
   color:#fff;font-size:16px;font-weight:700;padding:14px 0;cursor:pointer;
-  box-shadow:0 10px 22px rgba(79,140,255,0.22), inset 0 1px 0 rgba(255,255,255,0.38);
+  box-shadow:0 10px 22px rgba(37,99,235,0.30);
   -webkit-tap-highlight-color:transparent;
 }
 .btn-primary:active{transform:scale(0.98);}
 .btn-secondary{
-  display:block;width:100%;border:1px solid rgba(255,255,255,0.28);border-radius:16px;
-  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));color:var(--primary);font-size:15px;font-weight:600;
+  display:block;width:100%;border:1px solid var(--line);border-radius:16px;
+  background:var(--card-strong);color:var(--primary);font-size:15px;font-weight:600;
   padding:13px 0;cursor:pointer;margin-top:10px;
-  backdrop-filter:blur(28px) saturate(190%) brightness(1.06);
-  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.06);
-  box-shadow:0 12px 24px rgba(23,50,79,0.08), inset 0 1px 0 rgba(255,255,255,0.60), inset 0 -1px 0 rgba(255,255,255,0.10);
   -webkit-tap-highlight-color:transparent;
 }
 
 .question-card{
-  background:rgba(255,255,255,0.12);
-  border:1px solid rgba(255,255,255,0.28);
-  border-radius:var(--radius);
-  padding:24px 20px;
-  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
+  background:var(--card-strong);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(37,99,235,0.10);
   min-height:200px;
-  position:relative;
-  overflow:hidden;
 }
-.question-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
-  pointer-events:none;
-}
-.question-card > *{position:relative;z-index:1;}
 .q-index{font-size:12px;color:var(--primary-2);font-weight:700;margin-bottom:10px;letter-spacing:1px;}
 .q-text{font-size:17.5px;line-height:1.6;margin:0 0 22px;font-weight:600;}
 .options{display:flex;flex-direction:column;gap:10px;}
 .option-btn{
   text-align:left;
-  border:1.5px solid rgba(255,255,255,0.26);
-  background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+  border:1.5px solid var(--line);
+  background:rgba(255,255,255,0.55);
   border-radius:14px;
   padding:13px 16px;
   font-size:14.5px;color:var(--ink);
@@ -250,18 +194,14 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
   transition:all .15s ease;
   -webkit-tap-highlight-color:transparent;
   display:flex;align-items:center;gap:10px;
-  backdrop-filter:blur(30px) saturate(210%) brightness(1.04) contrast(1.08);
-  -webkit-backdrop-filter:blur(30px) saturate(210%) brightness(1.04) contrast(1.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.38);
 }
 .option-btn .dot{
   width:10px;height:10px;border-radius:50%;border:2px solid var(--primary);flex-shrink:0;
 }
 .option-btn:active{transform:scale(0.98);}
 .option-btn.selected{
-  background:linear-gradient(90deg,rgba(79,140,255,0.26),rgba(104,216,255,0.20));
-  border-color:rgba(104,216,255,0.65);
-  box-shadow:0 12px 24px rgba(79,140,255,0.16), inset 0 1px 0 rgba(255,255,255,0.38);
+  background:linear-gradient(90deg,rgba(37,99,235,0.18),rgba(37,99,235,0.18));
+  border-color:var(--primary-2);
 }
 .option-btn.selected .dot{background:var(--primary-2);}
 
@@ -277,25 +217,10 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 .result-head .sub{font-size:13.5px;color:var(--ink-soft);}
 
 .result-card{
-  background:rgba(255,255,255,0.12);
-  border:1px solid rgba(255,255,255,0.28);
-  border-radius:var(--radius);
-  padding:20px;
-  backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  -webkit-backdrop-filter:blur(38px) saturate(220%) brightness(1.05) contrast(1.10);
-  box-shadow:0 18px 46px rgba(23,50,79,0.10), inset 0 1px 0 rgba(255,255,255,0.62), inset 0 -1px 0 rgba(255,255,255,0.10);
+  background:var(--card-strong);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(37,99,235,0.10);
   margin-top:16px;
-  position:relative;
-  overflow:hidden;
 }
-.result-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14) 35%, rgba(255,255,255,0.04) 60%, rgba(255,255,255,0.16));
-  pointer-events:none;
-}
-.result-card > *{position:relative;z-index:1;}
 .result-card h4{margin:0 0 12px;font-size:14.5px;color:var(--primary);display:flex;align-items:center;gap:6px;}
 .result-card h4 .bar{width:4px;height:14px;border-radius:3px;background:var(--primary-2);display:inline-block;}
 .result-card p{font-size:14px;line-height:1.8;margin:0;color:var(--ink);}
@@ -306,7 +231,7 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 .dim-bar-row{margin-bottom:14px;}
 .dim-bar-row .label-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
 .dim-bar-row .label-line span:last-child{color:var(--primary-2);font-weight:700;}
-.dim-bar-track{height:10px;border-radius:8px;background:rgba(79,140,255,0.10);overflow:hidden;}
+.dim-bar-track{height:10px;border-radius:8px;background:rgba(37,99,235,0.12);overflow:hidden;}
 .dim-bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--primary-2));}
 
 .pole-row{margin-bottom:16px;}
@@ -320,10 +245,7 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 
 .detail-list{display:flex;flex-direction:column;gap:12px;margin-top:14px;}
 .detail-item{
-  background:linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));border-radius:14px;padding:12px 14px;
-  border:1px solid rgba(255,255,255,0.28);
-  backdrop-filter:blur(18px) saturate(180%);
-  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  background:rgba(255,255,255,0.45);border-radius:14px;padding:12px 14px;
 }
 .detail-item .t{font-size:13.5px;font-weight:700;color:var(--primary);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
 .detail-item .t .dot2{width:7px;height:7px;border-radius:50%;background:var(--primary-2);display:inline-block;}
@@ -334,10 +256,10 @@ main{position:relative;z-index:2;padding:4px 20px 30px;}
 
 .disclaimer-pill{
   text-align:center;font-size:11px;color:var(--ink-soft);
-  margin-top:22px;padding:10px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  margin-top:22px;padding:10px;border-radius:12px;background:rgba(37,99,235,0.06);
 }
 
-canvas{display:block;margin:0 auto;max-width:100%;filter:drop-shadow(0 10px 28px rgba(23,50,79,0.08));}
+canvas{display:block;margin:0 auto;}
 
 .view{display:none;}
 .view.active{display:block;animation:fadeIn .3s ease;}
@@ -386,6 +308,7 @@ canvas{display:block;margin:0 auto;max-width:100%;filter:drop-shadow(0 10px 28px
         <div class="q-text" id="qText"></div>
         <div class="options" id="qOptions"></div>
       </div>
+      <button class="btn-secondary" id="prevQBtn" onclick="prevQuestion()" style="margin-top:14px;">← 上一题</button>
     </section>
 
     <!-- RESULT VIEW -->
@@ -430,76 +353,83 @@ var ORIENT7 = [
   {label:"完全偏向同性", value:6}
 ];
 
+/* MBTI专用7点量表（单句陈述题，连续谱计分） */
+var LIKERT7 = [
+  {label:"完全符合", value:7},
+  {label:"比较符合", value:6},
+  {label:"有点符合", value:5},
+  {label:"中立", value:4},
+  {label:"有点不符", value:3},
+  {label:"比较不符", value:2},
+  {label:"完全不符", value:1}
+];
+
 /* =========================================================
    题库数据
 ========================================================= */
 
 // ---------- 1. MBTI ----------
 var MBTI_Q = [
-  {dim:"EI", a:"主动找人聊天，越多人越兴奋", b:"等熟人来找我，更喜欢小范围交流"},
-  {dim:"EI", a:"出门social让我恢复精力", b:"独自待在家让我恢复精力"},
-  {dim:"EI", a:"我喜欢边说边想，说出来更清晰", b:"我喜欢先想清楚再说出来"},
-  {dim:"EI", a:"陌生环境我会很快主动融入", b:"陌生环境我会先观察再行动"},
-  {dim:"EI", a:"长时间独处会让我感到无聊或不安", b:"长时间独处会让我感到放松满足"},
-  {dim:"EI", a:"朋友形容我外向爱热闹", b:"朋友形容我安静有内涵"},
-  {dim:"EI", a:"工作中我更喜欢团队讨论碰撞想法", b:"工作中我更喜欢独立深入钻研"},
-  {dim:"SN", a:"学新知识我更关注具体步骤和实例", b:"学新知识我更关注背后的原理和可能性"},
-  {dim:"SN", a:"描述一件事我倾向讲清楚细节经过", b:"描述一件事我倾向讲整体感觉和意义"},
-  {dim:"SN", a:"我更信任亲眼所见的事实", b:"我更信任直觉和灵感"},
-  {dim:"SN", a:"计划旅行我喜欢提前查好攻略路线", b:"计划旅行我喜欢随性走到哪算哪"},
-  {dim:"SN", a:"我更容易被实用的东西吸引", b:"我更容易被有创意/抽象的想法吸引"},
-  {dim:"SN", a:"别人说我务实靠谱", b:"别人说我脑洞大有想象力"},
-  {dim:"SN", a:"解决问题时我倾向参考过去经验", b:"解决问题时我倾向尝试全新角度"},
-  {dim:"TF", a:"朋友找我倾诉，我会帮他分析问题出在哪", b:"朋友找我倾诉，我会先共情陪着他难过"},
-  {dim:"TF", a:"做决定时我更看重逻辑是否合理", b:"做决定时我更看重是否符合大家的感受"},
-  {dim:"TF", a:"被指出错误时，我先看对方说得对不对", b:"被指出错误时，我会先感受到一点受伤"},
-  {dim:"TF", a:"我更欣赏公正客观的人", b:"我更欣赏有温度善解人意的人"},
-  {dim:"TF", a:"吵架时我更容易讲道理讲赢为止", b:"吵架时我更容易顾及关系不想伤感情"},
-  {dim:"TF", a:"评价一件作品我看重结构是否严谨", b:"评价一件作品我看重是否打动人心"},
-  {dim:"TF", a:"别人说我理性冷静", b:"别人说我感性温柔"},
-  {dim:"JP", a:"我的日常状态是有计划按部就班", b:"我的日常状态是随性灵活看情况"},
-  {dim:"JP", a:"deadline前我通常早早做完", b:"deadline前我压线甚至超时也没关系"},
-  {dim:"JP", a:"旅行打包行李我会列清单一项项准备", b:"旅行打包行李我会出发前随手一塞"},
-  {dim:"JP", a:"计划被打乱我会感到不适想恢复秩序", b:"计划被打乱我会无所谓顺势调整"},
-  {dim:"JP", a:"我更喜欢确定的安排", b:"我更喜欢开放的可能性"},
-  {dim:"JP", a:"我的房间/桌面通常整洁有序", b:"我的房间/桌面比较随意但自己找得到"},
-  {dim:"JP", a:"做事我喜欢先定目标再执行", b:"做事我喜欢边走边看灵活调整"},
-
-  {dim:"EI", a:"参加活动后，我通常感觉充满能量", b:"参加活动后，我通常需要独处恢复能量"},
-  {dim:"EI", a:"陌生人多的场合，我更容易主动开口搭话", b:"陌生人多的场合，我更倾向等别人先开口"},
-  {dim:"EI", a:"我更喜欢开放式、人来人往的工作环境", b:"我更喜欢安静独立的工作空间"},
-  {dim:"EI", a:"思路卡住时，我倾向找人讨论碰撞灵感", b:"思路卡住时，我倾向自己安静琢磨"},
-  {dim:"EI", a:"我倾向在行动中思考、边做边调整", b:"我倾向想清楚后才开始行动"},
-  {dim:"EI", a:"长假我更想约朋友一起出去玩", b:"长假我更想宅在家或独自小范围活动"},
-  {dim:"EI", a:"我说话比较多，喜欢主动分享想法", b:"我说话比较少，倾向先倾听别人"},
-  {dim:"EI", a:"我更容易在和别人聊天中理清自己的想法", b:"我更容易在安静独处中理清自己的想法"},
-
-  {dim:"SN", a:"我更信赖可重复验证的经验", b:"我更信赖尚未被证实但有趣的设想"},
-  {dim:"SN", a:"阅读时我更关注具体情节和细节", b:"阅读时我更关注隐含的象征和意义"},
-  {dim:"SN", a:"给别人建议时，我倾向给出具体可执行的步骤", b:"给别人建议时，我倾向给出方向性的思路"},
-  {dim:"SN", a:"我更容易记住具体的数字和细节", b:"我更容易记住整体的印象和感觉"},
-  {dim:"SN", a:"面对新项目，我倾向先问具体怎么做", b:"面对新项目，我倾向先问为什么要做、有哪些可能性"},
-  {dim:"SN", a:"我更欣赏脚踏实地的实干家", b:"我更欣赏天马行空的梦想家"},
-  {dim:"SN", a:"我更容易被确凿的数据和事实说服", b:"我更容易被有逻辑的可能性推演说服"},
-  {dim:"SN", a:"我对未来倾向按现实条件规划", b:"我对未来倾向畅想各种可能性"},
-
-  {dim:"TF", a:"评价一个决定好不好，我更看重是否合理高效", b:"评价一个决定好不好，我更看重是否让大家都舒服"},
-  {dim:"TF", a:"朋友犯错时，我倾向直接指出问题所在", b:"朋友犯错时，我倾向先照顾对方情绪再说"},
-  {dim:"TF", a:"我更容易被严密的论证打动", b:"我更容易被真诚的情感表达打动"},
-  {dim:"TF", a:"团队意见冲突时，我更看重谁的方案更合理", b:"团队意见冲突时，我更看重如何让大家都不难受"},
-  {dim:"TF", a:"我做选择时更依赖客观分析利弊", b:"我做选择时更依赖内心的感受和价值观"},
-  {dim:"TF", a:"评价别人的作品，我会先说存在的问题和不足", b:"评价别人的作品，我会先说做得好的地方和用心程度"},
-  {dim:"TF", a:"我认为人与人之间最重要的是公平和讲道理", b:"我认为人与人之间最重要的是理解和包容"},
-  {dim:"TF", a:"面对道德困境，我更倾向按原则和规则判断", b:"面对道德困境，我更倾向按具体情境和情感判断"},
-
-  {dim:"JP", a:"我更喜欢提前规划好的生活状态", b:"我更喜欢随时可以调整的生活状态"},
-  {dim:"JP", a:"接到新任务，我会马上做计划安排进度", b:"接到新任务，我会先了解情况再慢慢推进"},
-  {dim:"JP", a:"我对截止日期的态度是尽量提前完成", b:"我对截止日期的态度是灵活看情况，不到最后不着急"},
-  {dim:"JP", a:"我的购物方式更接近提前做好清单", b:"我的购物方式更接近看到喜欢的就买"},
-  {dim:"JP", a:"多个选择摆在面前，我倾向尽快做决定", b:"多个选择摆在面前，我倾向保留选择看情况再定"},
-  {dim:"JP", a:"我更喜欢行程安排得明明白白的旅行方式", b:"我更喜欢走到哪算哪、随时调整的旅行方式"},
-  {dim:"JP", a:"我对规则的态度是规则就该被遵守", b:"我对规则的态度是可以根据情况灵活变通"},
-  {dim:"JP", a:"别人临时改变计划，我会有点不适应，希望按原计划", b:"别人临时改变计划，我无所谓，能很快适应新安排"}
+  {dim:"EI", pole:"E", text:"主动找人聊天，越多人越兴奋"},
+  {dim:"EI", pole:"I", text:"独自待在家让我恢复精力"},
+  {dim:"EI", pole:"E", text:"我喜欢边说边想，说出来更清晰"},
+  {dim:"EI", pole:"I", text:"陌生环境我会先观察再行动"},
+  {dim:"EI", pole:"E", text:"长时间独处会让我感到无聊或不安"},
+  {dim:"EI", pole:"I", text:"朋友形容我安静有内涵"},
+  {dim:"EI", pole:"E", text:"工作中我更喜欢团队讨论碰撞想法"},
+  {dim:"EI", pole:"I", text:"参加活动后，我通常需要独处恢复能量"},
+  {dim:"EI", pole:"E", text:"陌生人多的场合，我更容易主动开口搭话"},
+  {dim:"EI", pole:"I", text:"我更喜欢安静独立的工作空间"},
+  {dim:"EI", pole:"E", text:"思路卡住时，我倾向找人讨论碰撞灵感"},
+  {dim:"EI", pole:"I", text:"我倾向想清楚后才开始行动"},
+  {dim:"EI", pole:"E", text:"长假我更想约朋友一起出去玩"},
+  {dim:"EI", pole:"I", text:"我说话比较少，倾向先倾听别人"},
+  {dim:"EI", pole:"E", text:"我更容易在和别人聊天中理清自己的想法"},
+  {dim:"SN", pole:"S", text:"学新知识我更关注具体步骤和实例"},
+  {dim:"SN", pole:"N", text:"描述一件事我倾向讲整体感觉和意义"},
+  {dim:"SN", pole:"S", text:"我更信任亲眼所见的事实"},
+  {dim:"SN", pole:"N", text:"计划旅行我喜欢随性走到哪算哪"},
+  {dim:"SN", pole:"S", text:"我更容易被实用的东西吸引"},
+  {dim:"SN", pole:"N", text:"别人说我脑洞大有想象力"},
+  {dim:"SN", pole:"S", text:"解决问题时我倾向参考过去经验"},
+  {dim:"SN", pole:"N", text:"我更信赖尚未被证实但有趣的设想"},
+  {dim:"SN", pole:"S", text:"阅读时我更关注具体情节和细节"},
+  {dim:"SN", pole:"N", text:"给别人建议时，我倾向给出方向性的思路"},
+  {dim:"SN", pole:"S", text:"我更容易记住具体的数字和细节"},
+  {dim:"SN", pole:"N", text:"面对新项目，我倾向先问为什么要做、有哪些可能性"},
+  {dim:"SN", pole:"S", text:"我更欣赏脚踏实地的实干家"},
+  {dim:"SN", pole:"N", text:"我更容易被有逻辑的可能性推演说服"},
+  {dim:"SN", pole:"S", text:"我对未来倾向按现实条件规划"},
+  {dim:"TF", pole:"T", text:"朋友找我倾诉，我会帮他分析问题出在哪"},
+  {dim:"TF", pole:"F", text:"做决定时我更看重是否符合大家的感受"},
+  {dim:"TF", pole:"T", text:"被指出错误时，我先看对方说得对不对"},
+  {dim:"TF", pole:"F", text:"我更欣赏有温度善解人意的人"},
+  {dim:"TF", pole:"T", text:"吵架时我更容易讲道理讲赢为止"},
+  {dim:"TF", pole:"F", text:"评价一件作品我看重是否打动人心"},
+  {dim:"TF", pole:"T", text:"别人说我理性冷静"},
+  {dim:"TF", pole:"F", text:"评价一个决定好不好，我更看重是否让大家都舒服"},
+  {dim:"TF", pole:"T", text:"朋友犯错时，我倾向直接指出问题所在"},
+  {dim:"TF", pole:"F", text:"我更容易被真诚的情感表达打动"},
+  {dim:"TF", pole:"T", text:"团队意见冲突时，我更看重谁的方案更合理"},
+  {dim:"TF", pole:"F", text:"我做选择时更依赖内心的感受和价值观"},
+  {dim:"TF", pole:"T", text:"评价别人的作品，我会先说存在的问题和不足"},
+  {dim:"TF", pole:"F", text:"我认为人与人之间最重要的是理解和包容"},
+  {dim:"TF", pole:"T", text:"面对道德困境，我更倾向按原则和规则判断"},
+  {dim:"JP", pole:"J", text:"我的日常状态是有计划按部就班"},
+  {dim:"JP", pole:"P", text:"deadline前我压线甚至超时也没关系"},
+  {dim:"JP", pole:"J", text:"旅行打包行李我会列清单一项项准备"},
+  {dim:"JP", pole:"P", text:"计划被打乱我会无所谓顺势调整"},
+  {dim:"JP", pole:"J", text:"我更喜欢确定的安排"},
+  {dim:"JP", pole:"P", text:"我的房间/桌面比较随意但自己找得到"},
+  {dim:"JP", pole:"J", text:"做事我喜欢先定目标再执行"},
+  {dim:"JP", pole:"P", text:"我更喜欢随时可以调整的生活状态"},
+  {dim:"JP", pole:"J", text:"接到新任务，我会马上做计划安排进度"},
+  {dim:"JP", pole:"P", text:"我对截止日期的态度是灵活看情况，不到最后不着急"},
+  {dim:"JP", pole:"J", text:"我的购物方式更接近提前做好清单"},
+  {dim:"JP", pole:"P", text:"多个选择摆在面前，我倾向保留选择看情况再定"},
+  {dim:"JP", pole:"J", text:"我更喜欢行程安排得明明白白的旅行方式"},
+  {dim:"JP", pole:"P", text:"我对规则的态度是可以根据情况灵活变通"},
+  {dim:"JP", pole:"J", text:"别人临时改变计划，我会有点不适应，希望按原计划"}
 ];
 var MBTI_POLE = {EI:["E","I"], SN:["S","N"], TF:["T","F"], JP:["J","P"]};
 var MBTI_TYPES = {
@@ -1011,15 +941,175 @@ var FAMILY_TYPES = {
   neglect:{title:"情感忽视型", desc:"你的原生家庭在情感互动上比较少，情感需求未必总能被看见和回应，这有时会让人在关系中不太习惯表达需求，或难以清晰识别自己的情感。"}
 };
 
+// ---------- 14. 性格-名人匹配测试（纯娱乐，无心理学测量意义） ----------
+var CELEB_INFO = {
+  davinci:{name:"达·芬奇", tagline:"博学的完美主义者", desc:"你对世界充满好奇，喜欢把灵感落实成具体的东西，追求极致和精确，是那种会把笔记画满草图和注释的人。"},
+  einstein:{name:"爱因斯坦", tagline:"沉思的理论派", desc:"你善于抽象思考，喜欢钻研事物背后的原理，享受独处时的脑力风暴，对世界有自己一套独特的理解方式。"},
+  curie:{name:"居里夫人", tagline:"专注务实的探索者", desc:"你做事专注耐心，不喜欢半途而废，即使过程枯燥也愿意坚持下去，靠扎实的积累获得突破。"},
+  mozart:{name:"莫扎特", tagline:"感性的天才型选手", desc:"你天生对美和情绪敏感，灵感来得快，表达欲强，喜欢把内心的感受转化成具体的创作。"},
+  cleopatra:{name:"克莉奥帕特拉", tagline:"魅力型掌控者", desc:"你天生有领导气场，擅长在复杂局面中找到对自己有利的位置，懂得如何展现自己的优势。"},
+  jobs:{name:"史蒂夫·乔布斯", tagline:"偏执的理想主义者", desc:"你对自己认定的方向有极强的执念，追求极致体验，不轻易妥协，喜欢用作品说话。"},
+  bruce:{name:"李小龙", tagline:"行动派实践家", desc:"你信奉\"想到就做\"，不喜欢纸上谈兵，习惯通过实践和身体力行去验证和突破自己。"},
+  hepburn:{name:"奥黛丽·赫本", tagline:"温柔而坚定的治愈者", desc:"你外表温和，内心却很有原则和力量，懂得照顾别人的感受，也清楚自己想要什么样的生活。"},
+  gandhi:{name:"甘地", tagline:"坚定的理念践行者", desc:"你认准的事情会坚持到底，即使过程缓慢艰难，也愿意用温和而坚定的方式去推动改变。"},
+  woolf:{name:"伍尔夫", tagline:"敏感细腻的内省者", desc:"你的内心世界丰富细腻，习惯通过观察和独处去理解自己和周围的一切，常有不被旁人察觉的深度思考。"}
+};
+var CELEB_Q = [
+  {text:"深夜突然有了一个灵感，你会：", options:[
+    {label:"立刻爬起来记下来反复推敲", scores:{davinci:2, einstein:1}},
+    {label:"发朋友圈分享给所有人", scores:{jobs:2}},
+    {label:"直接动手开始做/写", scores:{bruce:2}},
+    {label:"倒头继续睡，明天再说", scores:{hepburn:1, woolf:1}}
+  ]},
+  {text:"朋友向你哭诉感情问题，你会：", options:[
+    {label:"帮她理性分析问题出在哪", scores:{curie:2, einstein:1}},
+    {label:"静静听她说完，给她一个拥抱", scores:{hepburn:2}},
+    {label:"鼓励她\"你值得更好的，勇敢往前走\"", scores:{cleopatra:1, gandhi:1}},
+    {label:"陪她一起吐槽到爽", scores:{bruce:1, mozart:1}}
+  ]},
+  {text:"面对一个从没做过的新任务，你的第一反应是：", options:[
+    {label:"查资料、做计划，一步步推进", scores:{curie:2}},
+    {label:"先凭直觉试一试，边做边调整", scores:{mozart:1, bruce:1}},
+    {label:"找最有经验的人请教捷径", scores:{jobs:1, cleopatra:1}},
+    {label:"拖一拖，等灵感降临", scores:{woolf:2}}
+  ]},
+  {text:"你理想中周末的状态是：", options:[
+    {label:"一个人窝在房间看书/研究感兴趣的东西", scores:{einstein:2, woolf:1}},
+    {label:"和朋友聚会，气氛越热闹越好", scores:{mozart:1, cleopatra:1}},
+    {label:"出门运动/挑战一项新技能", scores:{bruce:2}},
+    {label:"做一些安静而有仪式感的小事", scores:{hepburn:2}}
+  ]},
+  {text:"如果你被人误解了，你通常会：", options:[
+    {label:"用事实和逻辑把话说清楚", scores:{einstein:1, curie:1}},
+    {label:"不太在意，时间会证明一切", scores:{gandhi:2}},
+    {label:"直接当面对峙说清楚", scores:{bruce:1, cleopatra:1}},
+    {label:"心里很难过，但不知道怎么开口", scores:{woolf:2}}
+  ]},
+  {text:"你做事的风格更像：", options:[
+    {label:"长期主义，慢慢打磨直到完美", scores:{davinci:2}},
+    {label:"短期冲刺，灵感来了就全力冲", scores:{mozart:2}},
+    {label:"目标明确，效率优先", scores:{jobs:1, curie:1}},
+    {label:"随遇而安，看心情和状态", scores:{woolf:1, hepburn:1}}
+  ]},
+  {text:"你最受不了的是：", options:[
+    {label:"别人敷衍了事、不够精益求精", scores:{davinci:1, jobs:1}},
+    {label:"长期的不公平和压迫", scores:{gandhi:2}},
+    {label:"虚伪和表里不一", scores:{bruce:1, einstein:1}},
+    {label:"喧闹嘈杂、没有自己的空间", scores:{woolf:2}}
+  ]},
+  {text:"别人形容你最多的词是：", options:[
+    {label:"聪明 / 有想法", scores:{einstein:1, mozart:1}},
+    {label:"靠谱 / 能扛事", scores:{curie:2}},
+    {label:"有魅力 / 会来事", scores:{cleopatra:2}},
+    {label:"温柔 / 治愈系", scores:{hepburn:2}}
+  ]},
+  {text:"如果要为一个理想去努力，你会选择的方式是：", options:[
+    {label:"默默坚持，用行动证明，不急于求成", scores:{gandhi:2}},
+    {label:"大胆发声，争取更多人关注和支持", scores:{jobs:1, cleopatra:1}},
+    {label:"钻研到底，找到最根本的解决办法", scores:{einstein:1, curie:1}},
+    {label:"真刀真枪地去拼，结果说话", scores:{bruce:2}}
+  ]},
+  {text:"你艺术/审美上的偏好更接近：", options:[
+    {label:"极致细节和工艺感", scores:{davinci:2}},
+    {label:"情绪浓烈、充满表现力", scores:{mozart:2}},
+    {label:"简洁优雅、有格调", scores:{hepburn:2}},
+    {label:"深沉内省、耐人寻味", scores:{woolf:2}}
+  ]},
+  {text:"压力很大的时候，你会：", options:[
+    {label:"把注意力转移到研究/思考上", scores:{einstein:1, woolf:1}},
+    {label:"找人倾诉或发泄一下情绪", scores:{mozart:1, hepburn:1}},
+    {label:"直接动起来，用行动消化压力", scores:{bruce:2}},
+    {label:"告诉自己\"忍一忍就过去了\"", scores:{gandhi:2}}
+  ]},
+  {text:"你希望被别人记住的方式是：", options:[
+    {label:"因为做出了真正了不起的东西", scores:{davinci:1, einstein:1}},
+    {label:"因为曾经真心影响和帮助过别人", scores:{gandhi:1, hepburn:1}},
+    {label:"因为足够特别、足够有存在感", scores:{cleopatra:2}},
+    {label:"因为足够真实、足够忠于自己", scores:{woolf:1, bruce:1}}
+  ]}
+];
+
+// ---------- 15. 高考分数测试（纯娱乐整活，无真实测量意义） ----------
+var GAOKAO_Q = [
+  {text:"考试当天你的状态是：", options:[
+    {label:"提前一小时到考场，反复检查文具", delta:60},
+    {label:"路上还在背最后一页笔记", delta:30},
+    {label:"睡过头压点冲进考场", delta:-20},
+    {label:"心态稳得离谱，进考场前还在吃早饭", delta:45}
+  ]},
+  {text:"选择题不会做时，你会：", options:[
+    {label:"用排除法慢慢推理", delta:50},
+    {label:"凭直觉选一个然后不再纠结", delta:25},
+    {label:"全部蒙C，相信玄学", delta:10},
+    {label:"反复纠结到交卷铃响", delta:-15}
+  ]},
+  {text:"考场外，你的家长/亲友的反应是：", options:[
+    {label:"比你还紧张，全程念经祈福", delta:20},
+    {label:"一切随缘，让你正常发挥就好", delta:35},
+    {label:"早就准备好庆功宴和安慰餐两套方案", delta:40},
+    {label:"根本不知道你今天考试", delta:5}
+  ]},
+  {text:"你考前复习的方式是：", options:[
+    {label:"整理了完整的错题本，按章节复盘", delta:70},
+    {label:"熬夜临时抱佛脚刷题到凌晨", delta:25},
+    {label:"佛系复习，看了多少算多少", delta:15},
+    {label:"把课本压在枕头下\"睡眠记忆法\"", delta:5}
+  ]},
+  {text:"写作文遇到没见过的主题，你会：", options:[
+    {label:"冷静分析题目立意，套用积累的素材", delta:55},
+    {label:"现场编一个感天动地的故事", delta:35},
+    {label:"把之前背的范文模板硬套上去", delta:20},
+    {label:"写到一半突然文思泉涌，自己都惊了", delta:45}
+  ]},
+  {text:"数学最后一道大题，你的策略是：", options:[
+    {label:"按步骤拿步骤分，蒙也要蒙出过程", delta:30},
+    {label:"已经放弃，开始检查前面的题", delta:10},
+    {label:"灵光一闪解出来了，自己都不敢相信", delta:65},
+    {label:"直接空着，把时间留给检查", delta:5}
+  ]},
+  {text:"考试中途感觉有点累，你会：", options:[
+    {label:"闭眼深呼吸10秒钟继续战斗", delta:30},
+    {label:"喝口水提神，马上回到状态", delta:25},
+    {label:"走神想了一下中午吃什么", delta:-10},
+    {label:"越战越勇，反而更兴奋", delta:40}
+  ]},
+  {text:"出考场后第一反应：", options:[
+    {label:"立刻对答案，焦虑值爆表", delta:15},
+    {label:"不对答案，一个字都不想提", delta:20},
+    {label:"和同学激情讨论，越讨论越慌", delta:10},
+    {label:"感觉超神，已经在想庆祝怎么搞", delta:35}
+  ]},
+  {text:"你平时的考试型人格更接近：", options:[
+    {label:"平时成绩稳定，大考小考都差不多", delta:50},
+    {label:"平时一般，关键时刻总能超神", delta:45},
+    {label:"平时很牛，但一到大考就发挥失常", delta:10},
+    {label:"完全随机，自己都猜不到下次什么样", delta:25}
+  ]},
+  {text:"如果用一个词形容你这次考试的心态，会是：", options:[
+    {label:"严阵以待", delta:40},
+    {label:"顺其自然", delta:30},
+    {label:"孤注一掷", delta:20},
+    {label:"摆烂躺平", delta:5}
+  ]}
+];
+var GAOKAO_BANDS = [
+  {max:299, title:"学渣式开心每一天", joke:"分数不重要，心态最重要——你已经先赢了一半。"},
+  {max:399, title:"裸考奇迹本色", joke:"明明没怎么复习，居然也能稳稳上岸，玄学护体。"},
+  {max:499, title:"玄学押题大师", joke:"蒙的全对，押的全中，老天爷追着喂饭吃。"},
+  {max:599, title:"压线本科战神", joke:"每一分都用在了刀刃上，稳稳卡线，惊险又精彩。"},
+  {max:699, title:"学霸本色 · 稳如老狗", joke:"全程稳定输出，没有意外，没有奇迹，全靠真本事。"},
+  {max:750, title:"押题之神 · 满分边缘疯子", joke:"离满分就差最后一哆嗦，老师看了都直呼内行。"}
+];
+
 /* =========================================================
    测试总配置
 ========================================================= */
 var TESTS = {
   mbti:{
     name:"MBTI人格测试", icon:"🧠",
-    desc:"探索你的能量来源、信息加工与决策方式，找到你的16型人格画像。",
-    tag:"60题 · 约11分钟",
-    optionType:"ab", questions:MBTI_Q
+    desc:"采用单句7点量表+连续谱计分，探索你的能量来源、信息加工与决策方式。",
+    tag:"60题 · 约10分钟",
+    optionType:"likert7", questions:MBTI_Q
   },
   loveBrain:{
     name:"恋爱脑测试", icon:"💭",
@@ -1095,6 +1185,22 @@ var TESTS = {
     tag:"24题 · 约4分钟",
     optionType:"likert5", questions:FAMILY_Q,
     caution:"这个测试涉及童年回忆，如果某些题目让你感到不舒服，可以随时跳过或停止。结果不构成对你家庭的评判，也不能替代专业心理咨询。"
+  },
+  celebMatch:{
+    name:"性格-名人匹配测试", icon:"🎭",
+    desc:"测一测你的性格更像历史上哪位风云人物，纯属娱乐放松一下。",
+    tag:"12题 · 约3分钟",
+    optionType:"scenario", questions:CELEB_Q,
+    fun:true,
+    caution:"这是一个趣味娱乐测试，结果基于选项打分得出，不具备心理学测量意义，开心就好。"
+  },
+  gaokao:{
+    name:"高考分数测试", icon:"📝",
+    desc:"测一测你的\"梦幻高考分数\"，纯属整活，请勿当真。",
+    tag:"10题 · 约2分钟",
+    optionType:"points", questions:GAOKAO_Q,
+    fun:true,
+    caution:"这是一个纯娱乐整活测试，分数和称号都是虚构的，和你的真实学业能力没有任何关系。"
   }
 };
 
@@ -1126,30 +1232,44 @@ function goBack(){
 function renderHome(){
   var grid = $("homeCardGrid");
   grid.innerHTML = "";
-  Object.keys(TESTS).forEach(function(key){
-    var t = TESTS[key];
-    var card = document.createElement("div");
-    card.className="test-card";
-    card.onclick=function(){openIntro(key);};
-    card.innerHTML =
-      '<div class="icon">'+t.icon+'</div>'+
-      '<div class="meta"><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="tag">'+t.tag+'</span></div>'+
-      '<div class="arrow">›</div>';
-    grid.appendChild(card);
-  });
+  var seriousKeys = Object.keys(TESTS).filter(function(k){ return !TESTS[k].fun; });
+  var funKeys = Object.keys(TESTS).filter(function(k){ return TESTS[k].fun; });
+
+  seriousKeys.forEach(function(key){ grid.appendChild(buildTestCard(key)); });
+
+  if(funKeys.length){
+    var divider = document.createElement("div");
+    divider.className = "section-divider";
+    divider.innerHTML = '<span>趣味测试</span><small>纯属娱乐，不具备心理学测量意义</small>';
+    grid.appendChild(divider);
+    funKeys.forEach(function(key){ grid.appendChild(buildTestCard(key)); });
+  }
+}
+function buildTestCard(key){
+  var t = TESTS[key];
+  var card = document.createElement("div");
+  card.className="test-card";
+  card.onclick=function(){openIntro(key);};
+  card.innerHTML =
+    '<div class="icon">'+t.icon+'</div>'+
+    '<div class="meta"><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="tag">'+t.tag+'</span></div>'+
+    '<div class="arrow">›</div>';
+  return card;
 }
 
 /* ---------- 测试介绍页 ---------- */
 function scaleHintText(type){
   if(type==="ab") return "题型说明：每题给出两种描述，请选择更符合你真实状态的一项。";
   if(type==="orient7") return "题型说明：每题为 7 档量表，从\"完全偏向异性\"到\"完全偏向同性\"，请按真实感受选择。";
-  return "题型说明：每题为 5 档量表（完全不认同 / 有点不认同 / 中立 / 有点认同 / 完全认同），请凭直觉快速选择，不必过度思考。";
+  if(type==="likert7") return "题型说明：每题只呈现一句描述，请按7档量表（完全符合～完全不符）打分，不必和反义句比较，凭真实感受快速选择。";
+  if(type==="scenario" || type==="points") return "题型说明：每题选择最符合你当下感觉的选项即可，没有标准答案，放轻松选就好。";
+  return "题型说明：每题为 5 档量表（完全认同 / 部分认同 / 中立 / 部分不认同 / 完全不认同），请凭直觉快速选择，不必过度思考。";
 }
 function openIntro(key){
   state.currentTest = key;
   var t = TESTS[key];
   var body = $("introBody");
-  var cautionHtml = t.caution ? '<div class="scale-hint" style="background:rgba(79,140,255,0.12);margin-bottom:10px;">⚠️ '+t.caution+'</div>' : "";
+  var cautionHtml = t.caution ? '<div class="scale-hint" style="background:var(--warn-bg);color:var(--warn-text);margin-bottom:10px;">⚠️ '+t.caution+'</div>' : "";
   body.innerHTML =
     '<h2>'+t.icon+' '+t.name+'</h2>'+
     '<p>'+t.desc+' 本测试共 '+t.questions.length+' 题，请根据真实感受作答，没有标准答案。</p>'+
@@ -1188,6 +1308,21 @@ function renderQuestion(){
     $("qText").textContent = "下面哪一种描述更符合你？";
     optsHtml += optionButtonHtml(q.a, "A");
     optsHtml += optionButtonHtml(q.b, "B");
+  } else if(t.optionType==="likert7"){
+    $("qText").textContent = qs[i].text;
+    LIKERT7.forEach(function(o){
+      optsHtml += optionButtonHtml(o.label, o.value);
+    });
+  } else if(t.optionType==="scenario"){
+    $("qText").textContent = qs[i].text;
+    qs[i].options.forEach(function(opt, optIdx){
+      optsHtml += optionButtonHtml(opt.label, optIdx);
+    });
+  } else if(t.optionType==="points"){
+    $("qText").textContent = qs[i].text;
+    qs[i].options.forEach(function(opt){
+      optsHtml += optionButtonHtml(opt.label, opt.delta);
+    });
   } else {
     $("qText").textContent = qs[i];
     var opts = t.optionType==="orient7" ? ORIENT7 : LIKERT5;
@@ -1196,19 +1331,40 @@ function renderQuestion(){
     });
   }
   $("qOptions").innerHTML = optsHtml;
+
+  var prevBtn = $("prevQBtn");
+  prevBtn.style.visibility = (i===0) ? "hidden" : "visible";
+
+  // 高亮已作答过的选项（返回修改时可见之前选了什么）
+  if(state.answers.length > i){
+    var prevVal = String(state.answers[i]);
+    var btns = document.querySelectorAll("#qOptions .option-btn");
+    btns.forEach(function(b){
+      if(b.getAttribute("data-val")===prevVal) b.classList.add("selected");
+    });
+  }
 }
 function optionButtonHtml(label, val){
-  return '<button class="option-btn" onclick="selectOption(\''+String(val).replace(/'/g,"")+'\')"><span class="dot"></span>'+label+'</button>';
+  return '<button class="option-btn" data-val="'+String(val).replace(/"/g,"")+'" onclick="selectOption(\''+String(val).replace(/'/g,"")+'\')"><span class="dot"></span>'+label+'</button>';
 }
 function selectOption(val){
-  state.answers.push(val);
   var t = TESTS[state.currentTest];
+  if(state.qIndex < state.answers.length){
+    state.answers[state.qIndex] = val; // 修改已作答的题
+  } else {
+    state.answers.push(val);
+  }
   if(state.qIndex < t.questions.length-1){
     state.qIndex++;
     renderQuestion();
   } else {
     computeAndShowResult();
   }
+}
+function prevQuestion(){
+  if(state.qIndex===0) return;
+  state.qIndex--;
+  renderQuestion();
 }
 
 /* =========================================================
@@ -1240,25 +1396,40 @@ function computeAndShowResult(){
   else if(key==="loveLanguage") result = computeLoveLanguage(ans);
   else if(key==="relationshipBeliefs") result = computeRelationshipBeliefs(ans);
   else if(key==="familyOrigin") result = computeFamilyOrigin(ans);
+  else if(key==="celebMatch") result = computeCelebMatch(ans);
+  else if(key==="gaokao") result = computeGaokao(ans);
   renderResult(key, result);
   state.history.push("result");
   showView("view-result");
 }
 
-/* ---- MBTI ---- */
+/* ---- MBTI（单句7点量表，连续谱计分） ---- */
 function computeMBTI(ans){
-  var score = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
-  MBTI_Q.forEach(function(q,idx){
-    var poles = MBTI_POLE[q.dim];
-    var picked = ans[idx]==="A" ? poles[0] : poles[1];
-    score[picked]++;
+  // 每个维度取第一个字母作为"主轴"，仅用于计算方向，不代表优劣
+  var totals = {EI:0, SN:0, TF:0, JP:0};
+  var counts = {EI:0, SN:0, TF:0, JP:0};
+  MBTI_Q.forEach(function(q, idx){
+    var raw = Number(ans[idx]); // 1-7
+    var poles = MBTI_POLE[q.dim]; // 例如 ["E","I"]
+    var primaryLetter = poles[0];
+    // 正向题（指向主轴字母）直接计分；反向题（指向另一极）做 8-raw 的反向计分
+    var contribution = (q.pole === primaryLetter) ? raw : (8 - raw);
+    totals[q.dim] += contribution;
+    counts[q.dim]++;
   });
-  var code =
-    (score.E>=score.I?"E":"I") +
-    (score.S>=score.N?"S":"N") +
-    (score.T>=score.F?"T":"F") +
-    (score.J>=score.P?"J":"P");
-  return {code:code, score:score};
+  var code = "";
+  var percents = {};
+  Object.keys(totals).forEach(function(dim){
+    var poles = MBTI_POLE[dim];
+    var maxTotal = counts[dim] * 7;
+    var primaryPct = totals[dim] / maxTotal * 100;
+    var secondaryPct = 100 - primaryPct;
+    var letter = primaryPct >= 50 ? poles[0] : poles[1];
+    code += letter;
+    percents[poles[0]] = Math.round(primaryPct);
+    percents[poles[1]] = Math.round(secondaryPct);
+  });
+  return {code:code, percents:percents};
 }
 
 /* ---- 恋爱脑 ---- */
@@ -1278,7 +1449,7 @@ function computeLoveStyle(ans){
   });
   var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
   var top = sorted[0], second = sorted[1];
-  var mixed = (top.score-second.score) <= 2;
+  var mixed = (top.score-second.score) <= 3;
   return {dims:dims, top:top, second:second, mixed:mixed};
 }
 
@@ -1307,8 +1478,13 @@ function computeAgeGap(ans){
   });
   var sorted = dims.slice().sort(function(a,b){return b.score-a.score;});
   var top = sorted[0], second = sorted[1];
-  var typeKey = (top.score-second.score) <= 3 ? "balanced" : top.key;
-  return {dims:dims, typeKey:typeKey, info:AGEGAP_RESULTS[typeKey]};
+  var balanced = (top.score-second.score) <= 3;
+  var typeKey = balanced ? "balanced" : top.key;
+  return {
+    dims:dims, top:top, second:second, balanced:balanced, typeKey:typeKey,
+    info:AGEGAP_RESULTS[typeKey],
+    secondInfo: AGEGAP_RESULTS[second.key]
+  };
 }
 
 /* ---- 通用：分段判断（低/中/高）---- */
@@ -1391,6 +1567,33 @@ function computeFamilyOrigin(ans){
   return {dims:dims, typeKey:top.key, info:FAMILY_TYPES[top.key]};
 }
 
+/* ---- 性格-名人匹配（纯娱乐，选项直接加分，无量表） ---- */
+function computeCelebMatch(ans){
+  var totals = {};
+  Object.keys(CELEB_INFO).forEach(function(k){ totals[k]=0; });
+  CELEB_Q.forEach(function(q, idx){
+    var optIdx = Number(ans[idx]);
+    var opt = q.options[optIdx];
+    if(!opt) return;
+    Object.keys(opt.scores).forEach(function(k){ totals[k] += opt.scores[k]; });
+  });
+  var sortedKeys = Object.keys(totals).sort(function(a,b){return totals[b]-totals[a];});
+  var topKey = sortedKeys[0], secondKey = sortedKeys[1];
+  return {
+    totals:totals, topKey:topKey, secondKey:secondKey,
+    top:CELEB_INFO[topKey], second:CELEB_INFO[secondKey],
+    sortedKeys:sortedKeys
+  };
+}
+
+/* ---- 高考分数测试（纯娱乐整活，选项累加分值） ---- */
+function computeGaokao(ans){
+  var sum = ans.reduce(function(s,v){ return s+Number(v); }, 0);
+  var score = Math.max(0, Math.min(750, 200+sum));
+  var band = GAOKAO_BANDS.find(function(b){ return score<=b.max; }) || GAOKAO_BANDS[GAOKAO_BANDS.length-1];
+  return {score:score, band:band};
+}
+
 /* =========================================================
    结果页渲染
 ========================================================= */
@@ -1404,8 +1607,8 @@ function renderResult(key, r){
 
   if(key==="mbti"){
     $("resultTitle").textContent = r.code;
-    $("resultSub").textContent = MBTI_TYPES[r.code][0];
-    chartCard.appendChild(buildPoleCard(r.score));
+    $("resultSub").textContent = MBTI_TYPES[r.code][0]+"（连续谱倾向，并非绝对二分）";
+    chartCard.appendChild(buildPoleCard(r.percents));
     summaryCard.appendChild(buildSummaryCard("人格速写", MBTI_TYPES[r.code][1]));
   }
 
@@ -1442,9 +1645,11 @@ function renderResult(key, r){
 
   if(key==="ageGap"){
     $("resultTitle").textContent = r.info.title;
-    $("resultSub").textContent = "你的关系角色倾向画像";
+    $("resultSub").textContent = r.balanced ? "你的关系角色倾向画像" : ("次要倾向："+r.second.label);
     chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
-    summaryCard.appendChild(buildSummaryCard("结果解读", r.info.desc));
+    var ageDesc = r.balanced ? r.info.desc : (r.info.desc+" 同时，你也带有一定的"+r.secondInfo.title.replace("型","")+"倾向："+r.secondInfo.desc);
+    summaryCard.appendChild(buildSummaryCard("结果解读", ageDesc));
+    detailCard.appendChild(buildDimDetailCard(r.dims));
   }
 
   if(key==="darkTetrad"){
@@ -1506,6 +1711,24 @@ function renderResult(key, r){
     chartCard.appendChild(buildRadarCard(r.dims.map(function(d){return {label:d.label, value:d.score, max:d.max};}), 0.5));
     summaryCard.appendChild(buildSummaryCard("结果解读", r.info.desc+" 这个结果不构成对你家庭的评判，也不能替代专业心理咨询，如果这些经历仍在持续影响你，欢迎寻求专业支持。"));
     detailCard.appendChild(buildDimDetailCard(r.dims));
+  }
+
+  if(key==="celebMatch"){
+    $("resultTitle").textContent = r.top.name;
+    $("resultSub").textContent = r.top.tagline;
+    var top3 = r.sortedKeys.slice(0,3).map(function(k){
+      return {label:CELEB_INFO[k].name, score:Math.max(r.totals[k],0), max:12};
+    });
+    chartCard.appendChild(buildDimDetailCard(top3));
+    summaryCard.appendChild(buildSummaryCard("相似之处", r.top.desc));
+    detailCard.appendChild(buildSummaryCard("次相似人物："+r.second.name, r.second.tagline+"——"+r.second.desc));
+  }
+
+  if(key==="gaokao"){
+    $("resultTitle").textContent = r.score+" 分";
+    $("resultSub").textContent = r.band.title;
+    summaryCard.appendChild(buildSummaryCard("点评", r.band.joke));
+    detailCard.appendChild(buildSummaryCard("提示", "这是一个纯娱乐测试，分数由趣味选项累加而成，和你的真实学习能力没有任何关系，别太当真～"));
   }
 }
 
@@ -1585,85 +1808,81 @@ function buildAttachmentQuadrant(anxiety, avoidance){
   var y = pad + (size-2*pad) - (anxiety/5)*(size-2*pad);
   var html = '<h4><span class="bar"></span>焦虑 × 回避 坐标图</h4>';
   html += '<svg width="100%" height="'+size+'" viewBox="0 0 '+size+' '+size+'" style="max-width:300px;display:block;margin:0 auto;">';
-  html += '<line x1="'+pad+'" y1="'+(size/2)+'" x2="'+(size-pad)+'" y2="'+(size/2)+'" stroke="rgba(79,140,255,0.35)" stroke-width="2"/>';
-  html += '<line x1="'+(size/2)+'" y1="'+pad+'" x2="'+(size/2)+'" y2="'+(size-pad)+'" stroke="rgba(79,140,255,0.35)" stroke-width="2"/>';
-  html += '<text x="'+pad+'" y="'+(size-8)+'" font-size="10" fill="#5f7388">低回避</text>';
-  html += '<text x="'+(size-pad-32)+'" y="'+(size-8)+'" font-size="10" fill="#5f7388">高回避</text>';
-  html += '<text x="'+(size/2-14)+'" y="16" font-size="10" fill="#5f7388">高焦虑</text>';
-  html += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#4f8cff" stroke="#fff" stroke-width="2"/>';
+  html += '<line x1="'+pad+'" y1="'+(size/2)+'" x2="'+(size-pad)+'" y2="'+(size/2)+'" stroke="rgba(148,163,184,0.45)" stroke-width="2"/>';
+  html += '<line x1="'+(size/2)+'" y1="'+pad+'" x2="'+(size/2)+'" y2="'+(size-pad)+'" stroke="rgba(148,163,184,0.45)" stroke-width="2"/>';
+  html += '<text x="'+pad+'" y="'+(size-8)+'" font-size="10" fill="#64748b">低回避</text>';
+  html += '<text x="'+(size-pad-32)+'" y="'+(size-8)+'" font-size="10" fill="#64748b">高回避</text>';
+  html += '<text x="'+(size/2-14)+'" y="16" font-size="10" fill="#64748b">高焦虑</text>';
+  html += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/>';
   html += '</svg>';
-  html += '<div class="legend"><span><span class="sw" style="background:#4f8cff"></span>你的位置</span></div>';
+  html += '<div class="legend"><span><span class="sw" style="background:#2563eb"></span>你的位置</span></div>';
   div.innerHTML = html;
   return div;
 }
 
-/* ---------- 雷达图（Canvas） ---------- */
+/* ---------- 雷达图（Canvas，高清适配 + 防裁切标签） ---------- */
 function buildRadarCard(dims, refRatio){
   var div = document.createElement("div");
   div.className="result-card";
   div.innerHTML = '<h4><span class="bar"></span>维度雷达图</h4>';
   var canvas = document.createElement("canvas");
-  canvas.className = "radar-canvas";
+  // 用窗口宽度而非元素宽度来估算尺寸，因为结果页此刻可能仍处于隐藏状态（display:none时clientWidth为0）
+  var size = Math.max(260, Math.min(window.innerWidth - 96, 320));
+  canvas.style.width = size+"px";
+  canvas.style.height = size+"px";
+  canvas.style.maxWidth = "100%";
+  canvas.style.display = "block";
+  canvas.style.margin = "0 auto";
   div.appendChild(canvas);
 
   var legend = document.createElement("div");
   legend.className="legend";
-  legend.innerHTML = '<span><span class="sw" style="background:#68d8ff"></span>参考基准线</span><span><span class="sw" style="background:#4f8cff"></span>你的测试值</span>';
+  legend.innerHTML = '<span><span class="sw" style="background:#94a3b8"></span>参考基准线</span><span><span class="sw" style="background:#2563eb"></span>你的测试值</span>';
   div.appendChild(legend);
 
-  var ro = null;
-  var raf = 0;
-
-  function resizeAndDraw(){
-    if(raf) cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function(){
-      var containerWidth = Math.max(260, Math.min(360, Math.floor(div.clientWidth || 300)));
-      var dpr = window.devicePixelRatio || 1;
-      canvas.style.width = "100%";
-      canvas.style.maxWidth = "360px";
-      canvas.style.height = containerWidth + "px";
-      canvas.width = Math.round(containerWidth * dpr);
-      canvas.height = Math.round(containerWidth * dpr);
-      drawRadar(canvas, dims, refRatio, containerWidth, dpr);
-    });
-  }
-
-  resizeAndDraw();
-
-  if(window.ResizeObserver){
-    ro = new ResizeObserver(resizeAndDraw);
-    ro.observe(div);
-  }else{
-    window.addEventListener("resize", resizeAndDraw);
-  }
-
-  canvas._cleanupRadar = function(){
-    if(ro) ro.disconnect();
-    if(raf) cancelAnimationFrame(raf);
-  };
-
+  drawRadar(canvas, dims, refRatio, size);
   return div;
 }
 
-function drawRadar(canvas, dims, refRatio, cssSize, dpr){
+function drawRadar(canvas, dims, refRatio, size){
+  // 按设备像素比重建画布分辨率，避免高分屏拉伸模糊
+  var ratio = window.devicePixelRatio || 1;
+  canvas.width = size * ratio;
+  canvas.height = size * ratio;
   var ctx = canvas.getContext("2d");
-  var n = dims.length;
-  var cx = cssSize/2, cy = cssSize/2;
-  var labelFont = Math.max(11, Math.round(cssSize * 0.038));
-  var ringPadding = Math.max(42, Math.round(cssSize * 0.16));
-  var R = Math.max(40, Math.min(cx, cy) - ringPadding);
-
   ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.font = labelFont + "px 'Noto Sans SC', sans-serif";
-  ctx.fillStyle = "#5f7388";
+  ctx.scale(ratio, ratio);
 
-  function pt(i, ratio){
+  var n = dims.length;
+  var cx = size/2, cy = size/2;
+  var margin = 60; // 给最长的中文标签留够安全边距，避免被画布边缘裁切
+  var R = Math.max(40, Math.min(cx,cy) - margin);
+  ctx.clearRect(0,0,size,size);
+  ctx.font = "12px 'Noto Sans SC', sans-serif";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#64748b";
+
+  function pt(i, r){
     var angle = -Math.PI/2 + i*(2*Math.PI/n);
-    return {x: cx + Math.cos(angle)*R*ratio, y: cy + Math.sin(angle)*R*ratio};
+    return {x: cx + Math.cos(angle)*R*r, y: cy + Math.sin(angle)*R*r};
   }
 
+  // 防裁切：测量文字宽度，若超出画布范围则整体平移回安全区
+  function drawLabel(label, x, y, align){
+    ctx.textAlign = align;
+    var w = ctx.measureText(label).width;
+    var left, right;
+    if(align==="right"){ right = x; left = x - w; }
+    else if(align==="left"){ left = x; right = x + w; }
+    else { left = x - w/2; right = x + w/2; }
+    var pad = 4;
+    if(left < pad) x += (pad - left);
+    if(right > size - pad) x -= (right - (size - pad));
+    var yy = Math.max(8, Math.min(size-8, y));
+    ctx.fillText(label, x, yy);
+  }
+
+  // grid rings
   for(var ring=1; ring<=4; ring++){
     ctx.beginPath();
     for(var i=0;i<n;i++){
@@ -1671,21 +1890,20 @@ function drawRadar(canvas, dims, refRatio, cssSize, dpr){
       if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
     }
     ctx.closePath();
-    ctx.strokeStyle = "rgba(79,140,255,0.12)";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(37,99,235,0.15)";
+    ctx.lineWidth=1;
     ctx.stroke();
   }
-
+  // axes + labels
   for(var i=0;i<n;i++){
     var p = pt(i,1);
     ctx.beginPath();
-    ctx.moveTo(cx,cy);
-    ctx.lineTo(p.x,p.y);
-    ctx.strokeStyle = "rgba(79,140,255,0.12)";
+    ctx.moveTo(cx,cy); ctx.lineTo(p.x,p.y);
+    ctx.strokeStyle="rgba(37,99,235,0.15)";
     ctx.stroke();
-    var lp = pt(i,1.18);
-    ctx.textAlign = Math.abs(lp.x-cx) < 6 ? "center" : (lp.x>cx ? "left" : "right");
-    ctx.fillText(dims[i].label, lp.x, lp.y + 4);
+    var lp = pt(i,1.16);
+    var align = Math.abs(lp.x-cx)<6 ? "center" : (lp.x>cx?"left":"right");
+    drawLabel(dims[i].label, lp.x, lp.y, align);
   }
 
   function drawSeries(ratios, fill, stroke){
@@ -1700,22 +1918,22 @@ function drawRadar(canvas, dims, refRatio, cssSize, dpr){
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 2;
     ctx.stroke();
-
     for(var j=0;j<n;j++){
       var pp = pt(j, ratios[j]);
       ctx.beginPath();
-      ctx.arc(pp.x, pp.y, Math.max(2.5, cssSize * 0.011), 0, Math.PI*2);
+      ctx.arc(pp.x,pp.y,3,0,Math.PI*2);
       ctx.fillStyle = stroke;
       ctx.fill();
     }
   }
 
   var refRatios = dims.map(function(){return refRatio;});
-  drawSeries(refRatios, "rgba(104,216,255,0.18)", "#68d8ff");
+  drawSeries(refRatios, "rgba(148,163,184,0.22)", "#94a3b8");
 
   var userRatios = dims.map(function(d){return Math.max(0.04, Math.min(1, d.value/d.max));});
-  drawSeries(userRatios, "rgba(79,140,255,0.28)", "#4f8cff");
+  drawSeries(userRatios, "rgba(37,99,235,0.30)", "#2563eb");
 }
+
 /* =========================================================
    初始化
 ========================================================= */
